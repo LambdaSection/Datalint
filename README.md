@@ -422,7 +422,7 @@ with **0 false alarms** on a clean held-out batch. Full methodology and limitati
 
 - [x] **Phase 1**: Core validation engine with CLI
 - [x] **Phase 2**: Learning system (profile command with `--learn` and `--profile`)
-- [x] **Phase 3**: Validation (real-world dogfooding; Mom Test waived by founder)
+- [x] **Phase 3**: Validation (real-world dogfooding; Credibility Acceleration strategy adopted by founder)
 - [x] **Phase 4**: HTML reports + JSON export + GitHub Actions example + 95% test coverage
 - [ ] **Phase 5**: Distribution & launch (v0.2.0 GitHub release tagged via release-please; next release pending)
 - [ ] **Phase 6**: Web dashboard + team collaboration + API

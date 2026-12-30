@@ -22,12 +22,13 @@ Weighted points formula: `weight * score / 5`
 ## Stage gates
 
 - L0 -> L1: at least 5 recent dated signals and no critical safety contradiction.
-- L1 -> L2: one credible buyer hypothesis and one credible integration hypothesis.
-- L2 -> L3: expert calls confirm buyer, approval path, and low-friction pilot scope.
-- L3 -> L4: one clear commercial ask and one measurable pilot KPI.
+- L1 -> L2: one scored live challenge candidate (≥14/20 in `challenges/WATCHLIST.md`).
+- L2 -> L3: one reproducible public credibility proof (report/benchmark/PR/challenge ranking) plus one credible usage hypothesis.
+- L3 -> L4: public proof confirmed by external signal (ranking/prize, merged PR, benchmark adoption, usage) and one clear commercial ask with a measurable pilot KPI.
 
 ## Decision rule
 
 - Do not move to marketing or code if any of these axes is still `1/5`: regulatory friction, integration load, or platform dependency.
 - Do not claim willingness to pay from desk research alone.
+- Do not claim utility without a public reproducible artifact (Rule 2).
 

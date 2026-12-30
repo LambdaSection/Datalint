@@ -1,16 +1,18 @@
 # Rapport de validation réelle (dogfooding) — DataLint
 
 **Date** : 2026-12-30
-**Question** : DataLint résout-il un vrai problème de qualité de données, même sans Mom Test ?
+**Question** : DataLint résout-il un vrai problème de qualité de données, en suivant la stratégie Credibility Acceleration (preuve publique, sans entretiens) ?
 **Script reproductible** : `python examples/dogfood_real_data.py`
 
 ---
 
 ## 1. Pourquoi ce test
 
-La Phase 3 de la roadmap prévoyait un Mom Test (5 entretiens utilisateurs) avant de
-continuer. Décision du fondateur : **ne pas attendre le Mom Test**, suivre le plan et
-vérifier concrètement si l'outil attrape de vrais défauts de données.
+La Phase 3 de la roadmap prévoyait initialement 5 entretiens utilisateurs.
+Décision du fondateur (2026-12-30) : adopter la stratégie **Credibility Acceleration**
+— prouver l'utilité en public en résolvant de vrais problèmes complexes (challenges,
+compétitions, benchmarks, rapports reproductibles) plutôt que par des entretiens.
+Première preuve : vérifier concrètement si l'outil attrape de vrais défauts de données.
 
 Ce test ne remplace pas une validation marché (personne n'a encore dit qu'il paierait).
 Il répond à une question technique mesurable : *sur une vraie base ML sale, DataLint
@@ -101,9 +103,9 @@ Autres correctifs issus du même passage :
 
 **Ce qui n'est PAS prouvé**
 - Que des équipes ML ressentent ce problème assez fort pour installer/adopter/payer l'outil
-  (validation marché, Mom Test ou signaux d'adoption réels : downloads, issues, étoiles).
+  (validation marché : signaux d'adoption réels — downloads, issues, étoiles, retours).
 - La robustesse sur des datasets plus larges ou très déséquilibrés au-delà de ce scénario.
 
 **Verdict technique** : ✅ DataLint résout un vrai problème de détection de bugs de données
 sur ce cas réel. **Verdict marché** : ⏳ inconnu — à mesurer par l'adoption réelle
-(PyPI, retours utilisateurs, issues GitHub), puisque le Mom Test a été volontairement sauté.
+(PyPI, retours utilisateurs, issues GitHub), conformément à la stratégie Credibility Acceleration.
