@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.8+-blue.svg" alt="Python 3.8+"></a>
-  <a href="LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10+-blue.svg" alt="Python 3.10+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
   <a href="#installation"><img src="https://img.shields.io/badge/pip-datalint-green.svg" alt="pip install datalint"></a>
 </p>
 
@@ -28,8 +28,8 @@ DataLint learns from clean datasets to automatically validate new data and preve
 | **Zero Configuration** | Works out of the box with sensible defaults |
 | **ML-Focused** | Optimized specifically for model training data quality |
 | **Learn from Data** | Automatically generates validation rules from clean datasets |
-| **Schema Drift Detection** | Catches when production data differs from training data |
-| **CI/CD Ready** | JSON output for integration with automated pipelines |
+| **Schema Drift Detection** | Catches missing/extra columns, type changes, unseen categories, missing-ratio increases, mean shifts and outlier excesses |
+| **CI/CD Ready** | Exit code 1 on failed checks or detected drift; JSON and HTML reports |
 
 ---
 
@@ -39,7 +39,7 @@ DataLint learns from clean datasets to automatically validate new data and preve
 pip install datalint
 ```
 
-**Requirements**: Python 3.8+
+**Requirements**: Python 3.10+
 
 ---
 
@@ -53,33 +53,61 @@ datalint validate mydata.csv
 
 **Output:**
 ```
-Loaded dataset: 150 rows x 5 columns
+Loaded dataset: 10 rows x 3 columns
 
-  missing_values: No missing values found
-  data_types: Data types appear consistent
-  outliers: Outlier levels appear normal
-  correlations: Found 1 highly correlated feature pairs
-  constant_columns: Found 1 columns with constant values
+[*] DataLint Validation Report
+========================================
+Summary: 4 passed, 1 warnings, 0 failed
 
-Summary: 3 passed, 1 warnings, 1 failed
-Tip: Address failed checks before training ML models
+[PASS] Missing Values
+
+[PASS] Data Types
+
+[PASS] Outliers
+
+[WARN] Correlations
+  • 'age' and 'income' correlation: 0.990
+  -> Consider removing redundant features or using PCA
+
+[PASS] Constant Columns
+
+Tip: Review warnings before training ML models
 ```
+
+`validate` exits with code **1** when a check fails (use `--fail-on-warning` to also
+fail on warnings). Log lines go to stderr, so `--format json` keeps stdout machine-readable.
 
 ### Learn from Clean Data
 
 ```bash
 # Create a validation profile from your training data
-datalint profile training_data.csv --learn
+datalint profile examples/training_data.csv --learn --output training_profile.json
 
-# Validate new data against the learned profile
-datalint profile new_data.csv --profile training_data_profile.json
+# Validate new data against the learned profile (exit code 1 on drift)
+datalint profile new_data.csv --profile training_profile.json
 ```
+
+The profile validation catches:
+- missing or unexpected columns (schema drift)
+- column type changes (e.g. numeric column arriving as text)
+- missing-ratio increases
+- values outside the learned range, mean shifts and excess outliers
+- unseen categories in low-cardinality categorical columns
 
 ### Export for CI/CD
 
 ```bash
 datalint validate data.csv --format json --output results.json
+datalint validate data.csv --format html --output report.html
+datalint profile batch.csv --profile training_profile.json --format json --output drift.json
 ```
+
+### GitHub Actions
+
+A ready-to-copy workflow is provided in
+[`examples/github-actions-validate.yml`](examples/github-actions-validate.yml). It learns
+a profile from your reference dataset, validates an incoming batch against it, and uploads
+the JSON/HTML reports. Failed checks or drift fail the job with exit code 1.
 
 ---
 
@@ -146,10 +174,14 @@ Detects columns with zero variance that provide no predictive information.
 ```
 datalint/
 ├── cli.py              # Command-line interface
+├── __main__.py         # python -m datalint entry point
 ├── engine/
+│   ├── base.py         # ValidationResult, BaseValidator, ValidationRunner, Formatter
 │   ├── validators.py   # Core validation checks
 │   ├── learner.py      # Rule learning from clean data
-│   └── profiler.py     # Statistical profiling
+│   ├── fixers.py       # Auto-fix helpers for the DataAgent
+│   ├── agent.py        # Iterative validate/fix loop
+│   └── profiler.py     # Statistical profiling compatibility exports
 └── utils/
     ├── io.py           # File loading (CSV, Excel, Parquet)
     └── reporting.py    # Output formatter (text, JSON, HTML)
@@ -373,12 +405,27 @@ flowchart LR
 
 ---
 
+## Real-World Validation
+
+DataLint is dogfooded on the public Titanic dataset (891 rows) with a reproducible script:
+
+```bash
+python examples/dogfood_real_data.py
+```
+
+Result (2026-12-30): **7/7 injected production data bugs detected** (missing values,
+unseen category, extreme outlier, mean shift, missing column, extra column, wrong type)
+with **0 false alarms** on a clean held-out batch. Full methodology and limitations:
+[`docs/DOGFOOD_REPORT.md`](docs/DOGFOOD_REPORT.md).
+
 ## Roadmap
 
 - [x] **Phase 1**: Core validation engine with CLI
 - [x] **Phase 2**: Learning system (profile command with `--learn` and `--profile`)
-- [ ] **Phase 3**: HTML reports + GitHub Actions integration
-- [ ] **Phase 4**: Web dashboard + team collaboration
+- [x] **Phase 3**: Validation (real-world dogfooding; Mom Test waived by founder)
+- [x] **Phase 4**: HTML reports + JSON export + GitHub Actions example + 95% test coverage
+- [ ] **Phase 5**: Distribution & launch (v0.2.0 GitHub release tagged via release-please; next release pending)
+- [ ] **Phase 6**: Web dashboard + team collaboration + API
 
 ---
 
