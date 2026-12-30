@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.2](https://github.com/LambdaSection/Datalint/compare/v0.3.1...v0.3.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* **ci:** use PyPI trusted publishing and auto-dispatch after release ([7b795fd](https://github.com/LambdaSection/Datalint/commit/7b795fdb64f450cd5654bdbde99a00f8ac83b430))
+* **ci:** use PyPI trusted publishing and auto-dispatch after release ([f92272c](https://github.com/LambdaSection/Datalint/commit/f92272c24e5f9cdd749ea43bfe9cf34bb2d91318))
+
 ## [0.3.1](https://github.com/LambdaSection/Datalint/compare/v0.3.0...v0.3.1) (2026-12-30)
 
 
