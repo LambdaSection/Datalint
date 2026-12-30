@@ -14,10 +14,6 @@
 
 ## [Unreleased]
 
-### Bug Fixes
-
-* **ci:** use PyPI trusted publishing (OIDC) only and dispatch `publish.yml` automatically after release-please creates a release
-
 ### Documentation
 
 * add challenge-driven validation proof track (`challenges/`) and documentation index (`docs/README.md`)

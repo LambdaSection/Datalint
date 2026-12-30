@@ -10,7 +10,7 @@ jobs:
     name: Upload to PyPI
     runs-on: ubuntu-latest
     permissions:
-      id-token: write  # mandatory for PyPI trusted publishing (OIDC)
+      id-token: write  # IMPORTANT: this permission is mandatory for trusted publishing
       contents: read
 
     steps:
@@ -32,3 +32,5 @@ jobs:
 
     - name: Publish package distributions to PyPI
       uses: pypa/gh-action-pypi-publish@release/v1
+      with:
+        password: ${{ secrets.PYPI_API_TOKEN }}
