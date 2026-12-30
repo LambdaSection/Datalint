@@ -45,8 +45,10 @@ def download_dataset(cache_dir: Path) -> Path:
     cache_dir.mkdir(parents=True, exist_ok=True)
     path = cache_dir / "titanic.csv"
     if not path.exists():
+        if not DATASET_URL.startswith("https://"):
+            raise ValueError("Dataset URL must use HTTPS")
         print(f"Downloading {DATASET_URL} ...")
-        urllib.request.urlretrieve(DATASET_URL, path)
+        urllib.request.urlretrieve(DATASET_URL, path)  # nosec B310 - constant HTTPS URL
     return path
 
 
