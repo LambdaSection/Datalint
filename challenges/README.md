@@ -54,7 +54,7 @@ Live candidate board: [`WATCHLIST.md`](WATCHLIST.md).
 | Level | Challenge | Status | What it proves / forces | Report |
 | --- | --- | --- | --- | --- |
 | L1 | Titanic (891 rows, public) | **DONE** | Real data bugs caught: 7/7 injected bugs, 0 FP on clean holdout | [DOGFOOD_REPORT](../docs/DOGFOOD_REPORT.md) |
-| L2 | First sourced live challenge (top of `WATCHLIST.md` at selection time) | **NEXT** | Picking by rubric, not by hype; real messy data; public artifact | — |
+| L2 | Berlin Open Data Audit (Berlin Open Data Ideenwettbewerb 2026/27) | **IN PROGRESS** — audit + dashboard done, submission draft ready (send by 2027-01-15) | Real civic messy data, mandatory data-quality feedback, reproducible dashboard; found DataLint gaps #14/#15 | [berlin-open-data/REPORT.md](berlin-open-data/REPORT.md) |
 | L3 | Large / high-cardinality dataset (1M+ rows, complex schema) | Planned | Scale, memory/runtime, complex schema | — |
 | L4 | Temporal split + train/val/test leakage | Planned | Temporal drift, anti-leakage checks (issue #3) | — |
 | L5 | Live competition with deadline/prize (Zindi, Kaggle, DrivenData, open-data hackathon) | Recurring | Deadline pressure, real messy data, public ranking/prizes | — |

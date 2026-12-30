@@ -1,0 +1,79 @@
+{
+  "source_file": "daten_berlin_de.searchterms.json",
+  "sha256": "53cc406325374723f13bc6b1d7a37322d147d2ac3945b63adf1f8bb3fbf76387",
+  "bytes": 13509364,
+  "timestamp": "2026-12-29T14:43:07.172740+01:00",
+  "source": "Webtrekk",
+  "months": 94,
+  "first_month": "2019-02",
+  "last_month": "2026-11",
+  "rows": 80931,
+  "unique_terms": 43880,
+  "missing_values_total": 0,
+  "duplicate_month_term_rows": 0,
+  "terms_per_month_min": 309,
+  "terms_per_month_median": 679.0,
+  "terms_per_month_max": 2190,
+  "single_month_terms_share_pct": 81.6,
+  "single_impression_rows_pct": 57.6,
+  "placeholder_term_rows": 28,
+  "placeholder_term_impressions": 144614,
+  "placeholder_term_months": 28,
+  "percent_encoded_rows": 4242,
+  "percent_encoded_terms": 3722,
+  "whitespace_rows": 17,
+  "variant_groups": 3600,
+  "non_ascii_rows": 13422,
+  "top_terms": [
+    {
+      "term": "verkehr",
+      "impressions": 2190,
+      "visits": 898
+    },
+    {
+      "term": "fahrrad",
+      "impressions": 1692,
+      "visits": 941
+    },
+    {
+      "term": "alkis",
+      "impressions": 1654,
+      "visits": 653
+    },
+    {
+      "term": "einwohner",
+      "impressions": 1414,
+      "visits": 511
+    },
+    {
+      "term": "stromnetz",
+      "impressions": 1398,
+      "visits": 480
+    },
+    {
+      "term": "vornamen",
+      "impressions": 1337,
+      "visits": 684
+    },
+    {
+      "term": "gender%20datenreport",
+      "impressions": 1332,
+      "visits": 745
+    },
+    {
+      "term": "Friedrichshain-Kreuzberg",
+      "impressions": 1306,
+      "visits": 646
+    },
+    {
+      "term": "lor",
+      "impressions": 1227,
+      "visits": 427
+    },
+    {
+      "term": "luftbilder",
+      "impressions": 1223,
+      "visits": 311
+    }
+  ]
+}

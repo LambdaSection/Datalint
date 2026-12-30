@@ -1,0 +1,213 @@
+{
+  "summary": {
+    "total": 5,
+    "passed": 2,
+    "warnings": 2,
+    "failed": 1
+  },
+  "passed": false,
+  "results": [
+    {
+      "name": "missing_values",
+      "status": "failed",
+      "passed": false,
+      "message": "Found 2 columns with >5% missing",
+      "issues": [
+        "Column '04-MI-NO' has 22.6% missing values",
+        "Column '19-TS-MON' has 25.4% missing values"
+      ],
+      "recommendations": [
+        "Consider imputation or removal for '04-MI-NO'",
+        "Consider imputation or removal for '19-TS-MON'"
+      ],
+      "details": {
+        "missing_ratios": {
+          "04-MI-NO": 0.22568493150684932,
+          "19-TS-MON": 0.254337899543379
+        }
+      }
+    },
+    {
+      "name": "data_types",
+      "status": "passed",
+      "passed": true,
+      "message": "All columns have consistent data types",
+      "issues": [],
+      "recommendations": [],
+      "details": {}
+    },
+    {
+      "name": "outliers",
+      "status": "warning",
+      "passed": false,
+      "message": "Found 1 columns with excessive outliers",
+      "issues": [
+        "Column '04-MI-NO' has 13.6% outliers"
+      ],
+      "recommendations": [
+        "Consider winsorization or investigation for '04-MI-NO'"
+      ],
+      "details": {
+        "outlier_info": {
+          "04-MI-NO": {
+            "ratio": 0.13578062804068997,
+            "bounds": [
+              -33.0,
+              55.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "correlations",
+      "status": "warning",
+      "passed": false,
+      "message": "Found 21 highly correlated pairs",
+      "issues": [
+        "'02-MI-JAN-N' and '03-MI-SAN-O' correlation: 0.972",
+        "'02-MI-JAN-N' and '05-FK-OBB-O' correlation: 0.954",
+        "'02-MI-JAN-N' and '18-TS-YOR-O' correlation: 0.955",
+        "'02-MI-JAN-N' and '21-NK-MAY' correlation: 0.957",
+        "'02-MI-JAN-S' and '03-MI-SAN-W' correlation: 0.955",
+        "'02-MI-JAN-S' and '09-PA-SA-S' correlation: 0.951",
+        "'02-MI-JAN-S' and '13-CW-PRI' correlation: 0.958",
+        "'03-MI-SAN-O' and '21-NK-MAY' correlation: 0.951",
+        "'03-MI-SAN-W' and '09-PA-SA-S' correlation: 0.955",
+        "'03-MI-SAN-W' and '13-CW-PRI' correlation: 0.963",
+        "'03-MI-SAN-W' and '14-CW-JU-O' correlation: 0.963",
+        "'05-FK-OBB-O' and '05-FK-OBB-W' correlation: 0.967",
+        "'05-FK-OBB-O' and '18-TS-YOR-O' correlation: 0.959",
+        "'05-FK-OBB-O' and '21-NK-MAY' correlation: 0.957",
+        "'05-FK-OBB-W' and '21-NK-MAY' correlation: 0.965",
+        "'06-FK-FRA-O' and '07-FK-ST' correlation: 0.954",
+        "'06-FK-FRA-O' and '18-TS-YOR-O' correlation: 0.956",
+        "'06-FK-FRA-W' and '10-PA-BER-S' correlation: 0.954",
+        "'07-FK-ST' and '11-PA-SE-N' correlation: 0.972",
+        "'13-CW-PRI' and '14-CW-JU-O' correlation: 0.967",
+        "'17-SZ-BRE-O' and '26-LI-PUP' correlation: 0.951"
+      ],
+      "recommendations": [
+        "Consider removing redundant features or using PCA"
+      ],
+      "details": {
+        "correlated_pairs": [
+          [
+            "02-MI-JAN-N",
+            "03-MI-SAN-O",
+            0.9719747959002668
+          ],
+          [
+            "02-MI-JAN-N",
+            "05-FK-OBB-O",
+            0.9541238911441177
+          ],
+          [
+            "02-MI-JAN-N",
+            "18-TS-YOR-O",
+            0.9553293496841166
+          ],
+          [
+            "02-MI-JAN-N",
+            "21-NK-MAY",
+            0.9568501277861302
+          ],
+          [
+            "02-MI-JAN-S",
+            "03-MI-SAN-W",
+            0.9549143343060447
+          ],
+          [
+            "02-MI-JAN-S",
+            "09-PA-SA-S",
+            0.9505916477483589
+          ],
+          [
+            "02-MI-JAN-S",
+            "13-CW-PRI",
+            0.9580904482977849
+          ],
+          [
+            "03-MI-SAN-O",
+            "21-NK-MAY",
+            0.9509911314784515
+          ],
+          [
+            "03-MI-SAN-W",
+            "09-PA-SA-S",
+            0.955463746990579
+          ],
+          [
+            "03-MI-SAN-W",
+            "13-CW-PRI",
+            0.9632299766346102
+          ],
+          [
+            "03-MI-SAN-W",
+            "14-CW-JU-O",
+            0.9629962357512224
+          ],
+          [
+            "05-FK-OBB-O",
+            "05-FK-OBB-W",
+            0.9667544351369071
+          ],
+          [
+            "05-FK-OBB-O",
+            "18-TS-YOR-O",
+            0.9588313338015582
+          ],
+          [
+            "05-FK-OBB-O",
+            "21-NK-MAY",
+            0.9573392710195633
+          ],
+          [
+            "05-FK-OBB-W",
+            "21-NK-MAY",
+            0.9647431969146317
+          ],
+          [
+            "06-FK-FRA-O",
+            "07-FK-ST",
+            0.9537777020286214
+          ],
+          [
+            "06-FK-FRA-O",
+            "18-TS-YOR-O",
+            0.955948863206212
+          ],
+          [
+            "06-FK-FRA-W",
+            "10-PA-BER-S",
+            0.9539116230155122
+          ],
+          [
+            "07-FK-ST",
+            "11-PA-SE-N",
+            0.9721421371053776
+          ],
+          [
+            "13-CW-PRI",
+            "14-CW-JU-O",
+            0.9673549687509996
+          ],
+          [
+            "17-SZ-BRE-O",
+            "26-LI-PUP",
+            0.9513351482032774
+          ]
+        ]
+      }
+    },
+    {
+      "name": "constant_columns",
+      "status": "passed",
+      "passed": true,
+      "message": "No constant columns found",
+      "issues": [],
+      "recommendations": [],
+      "details": {}
+    }
+  ]
+}

@@ -111,8 +111,9 @@ Statuses: `ACTIVE` (being worked), `CANDIDATE` (≥14), `WATCH` (10–13),
 Seeded and refreshed from desk research on 2026-12-30 — see [`WATCHLIST.md`](WATCHLIST.md)
 for the full scored list and verify every deadline/eligibility on the official page
 before entering. Key observations:
-- **Berlin Open Data Wettbewerb** (17/20, closes 2027-01-15) is the top immediate fit:
-  data-quality feedback is mandatory in the submission and datasets are open.
+- **Berlin Open Data Wettbewerb** (17/20, closes 2027-01-15) was picked as L2 — audit,
+  dashboard and submission draft are in `challenges/berlin-open-data/`; data-quality
+  feedback is mandatory in the submission and datasets are open.
 - **Zindi — Green Rising Methane** (16/20): launch moved to **2027-01-15**, closes
   **2027-04-17**; register now, data unlocks at launch (methane station time series,
   missing readings/station anomalies = real validation work). Zindi remains mostly

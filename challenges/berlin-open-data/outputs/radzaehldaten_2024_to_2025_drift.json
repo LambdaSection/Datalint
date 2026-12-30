@@ -1,0 +1,254 @@
+{
+  "overall_score": 0.9295774647887324,
+  "passed": false,
+  "column_results": {
+    "timestamp": {
+      "checks_run": 2,
+      "checks_passed": 2,
+      "issues": [],
+      "passed": true
+    },
+    "01-MI-AL-W": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "02-MI-JAN-N": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "02-MI-JAN-S": {
+      "checks_run": 4,
+      "checks_passed": 2,
+      "issues": [
+        "Column '02-MI-JAN-S': mean shifted significantly from training data (expected ~77.19)",
+        "Column '02-MI-JAN-S': high outlier ratio: 14.0%"
+      ],
+      "passed": false
+    },
+    "03-MI-SAN-O": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "03-MI-SAN-W": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "04-MI-NO": {
+      "checks_run": 4,
+      "checks_passed": 2,
+      "issues": [
+        "Column '04-MI-NO': missing ratio increased from 0.0% to 22.6%",
+        "Column '04-MI-NO': mean shifted significantly from training data (expected ~51.67)"
+      ],
+      "passed": false
+    },
+    "05-FK-OBB-O": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "05-FK-OBB-W": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "06-FK-FRA-O": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "06-FK-FRA-W": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "07-FK-ST": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "09-PA-SA-S": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "10-PA-BER-N": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "10-PA-BER-S": {
+      "checks_run": 4,
+      "checks_passed": 3,
+      "issues": [
+        "Column '10-PA-BER-S': values fall outside the learned range [0.0, 580.0]"
+      ],
+      "passed": false
+    },
+    "11-PA-SE-N": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "12-PA-SCH": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "13-CW-PRI": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "14-CW-JU-O": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "14-CW-JU-W": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "15-SP-KLO-N": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "15-SP-KLO-S": {
+      "checks_run": 4,
+      "checks_passed": 2,
+      "issues": [
+        "Column '15-SP-KLO-S': values fall outside the learned range [0.0, 113.0]",
+        "Column '15-SP-KLO-S': high outlier ratio: 3.2%"
+      ],
+      "passed": false
+    },
+    "16-SP-NO-O": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "16-SP-NO-W": {
+      "checks_run": 4,
+      "checks_passed": 3,
+      "issues": [
+        "Column '16-SP-NO-W': values fall outside the learned range [0.0, 114.0]"
+      ],
+      "passed": false
+    },
+    "17-SZ-BRE-O": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "17-SZ-BRE-W": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "18-TS-YOR-O": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "18-TS-YOR-W": {
+      "checks_run": 4,
+      "checks_passed": 3,
+      "issues": [
+        "Column '18-TS-YOR-W': values fall outside the learned range [0.0, 501.0]"
+      ],
+      "passed": false
+    },
+    "19-TS-MON": {
+      "checks_run": 4,
+      "checks_passed": 3,
+      "issues": [
+        "Column '19-TS-MON': missing ratio increased from 0.0% to 25.4%"
+      ],
+      "passed": false
+    },
+    "20-TS-MAR-N": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "20-TS-MAR-S": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "21-NK-MAY": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "23-TK-KAI": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "24-MH-ALB": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "26-LI-PUP": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    },
+    "27-RE-MAR": {
+      "checks_run": 4,
+      "checks_passed": 4,
+      "issues": [],
+      "passed": true
+    }
+  },
+  "anomalies": [
+    "Column '02-MI-JAN-S': mean shifted significantly from training data (expected ~77.19)",
+    "Column '02-MI-JAN-S': high outlier ratio: 14.0%",
+    "Column '04-MI-NO': missing ratio increased from 0.0% to 22.6%",
+    "Column '04-MI-NO': mean shifted significantly from training data (expected ~51.67)",
+    "Column '10-PA-BER-S': values fall outside the learned range [0.0, 580.0]",
+    "Column '15-SP-KLO-S': values fall outside the learned range [0.0, 113.0]",
+    "Column '15-SP-KLO-S': high outlier ratio: 3.2%",
+    "Column '16-SP-NO-W': values fall outside the learned range [0.0, 114.0]",
+    "Column '18-TS-YOR-W': values fall outside the learned range [0.0, 501.0]",
+    "Column '19-TS-MON': missing ratio increased from 0.0% to 25.4%"
+  ],
+  "missing_columns": [],
+  "extra_columns": [],
+  "record_count": 8760
+}

@@ -137,6 +137,8 @@ See [`challenges/README.md`](challenges/README.md) — prove DataLint on known c
 data problems while building it, and turn each challenge into evidence, a product
 gap, and a public artifact.
 - L1 Titanic: DONE (7/7 injected bugs, 0 false positives)
+- L2 Berlin Open Data: audit + dashboard done (`challenges/berlin-open-data/`),
+  submission draft ready — send before 2027-01-15; gaps #14/#15 filed
 - Sourcing: [`challenges/SOURCING.md`](challenges/SOURCING.md) + live board
   [`challenges/WATCHLIST.md`](challenges/WATCHLIST.md) — pick the top-scored
   candidate (≥14/20, ≥7 days left), not a fixed dataset
