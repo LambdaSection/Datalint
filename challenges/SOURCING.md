@@ -106,14 +106,25 @@ Score every candidate in `WATCHLIST.md` before spending time:
 Statuses: `ACTIVE` (being worked), `CANDIDATE` (≥14), `WATCH` (10–13),
 `SKIP` (<10 or red flag), `DONE`, `ARCHIVED`.
 
-## 7. Current snapshot (2026-12-30)
+## 7. Current snapshot (2026-12-30, refreshed)
 
-Seeded from desk research on 2026-12-30 — see [`WATCHLIST.md`](WATCHLIST.md) for the
-full scored list and verify every deadline/eligibility on the official page before
-entering. Key observations:
-- Zindi open challenges are currently heavily AI/RAG/TinyML; **Green Rising Methane**
-  and **FarmEdge** have usable tabular/time-series data for validation proof.
-- Kaggle Playground S6E12 closes 2026-12-31 (too soon) — watch the next monthly episode.
-- Open-data hackathons (**Berlin Open Data**, **data-dz**) have explicit data-quality
-  angles and multi-week windows — strong fits for DataLint.
+Seeded and refreshed from desk research on 2026-12-30 — see [`WATCHLIST.md`](WATCHLIST.md)
+for the full scored list and verify every deadline/eligibility on the official page
+before entering. Key observations:
+- **Berlin Open Data Wettbewerb** (17/20, closes 2027-01-15) is the top immediate fit:
+  data-quality feedback is mandatory in the submission and datasets are open.
+- **Zindi — Green Rising Methane** (16/20): launch moved to **2027-01-15**, closes
+  **2027-04-17**; register now, data unlocks at launch (methane station time series,
+  missing readings/station anomalies = real validation work). Zindi remains mostly
+  AI/RAG/TinyML otherwise (FarmEdge Task 2 has tabular sensor data but TinyML focus).
+- **data-dz Challenge #1** (15/20): opens 2027-01-10, closes 2027-03-31, open code,
+  no cash but public showcase.
+- **Kaggle Playground S6E12** closes 2026-12-31 (too soon); next monthly episode
+  S7E1 expected early Jan 2027. **PLE / Agent Harness** is high-prestige ($400k,
+  closes 2027-01-05) but scored 5/20 SKIP for DataLint: agent-harness benchmark,
+  gated Competition-Use-Only data, non-tabular, no DataLint role.
+- Added watches: Eurostat **European Big Data Hackathon 2027** (job ads data,
+  11–15 Mar 2027), Hack4Hack ML Challenge 2027 (tabular, 16–18 Jan), INE synthetic
+  data marathon (Feb 2027).
 - DrivenData's large prizes are mostly speech/meta-science right now — watch, don't force.
+
