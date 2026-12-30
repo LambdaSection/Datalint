@@ -1,19 +1,19 @@
-"""Verify all dependencies are installed before going offline."""
-import sys
+"""Verify all dependencies and project files are installed correctly."""
 import os
+import sys
 
 required_packages = [
-    'pandas',
-    'numpy',
-    'click',
-    'yaml',  # pyyaml
+    "pandas",
+    "numpy",
+    "click",
+    "yaml",
+    "jinja2",
+    "openpyxl",
+    "scipy",
 ]
 
 optional_packages = [
-    'pytest',
-    'jinja2',
-    'openpyxl',
-    'scipy',
+    "pytest",
 ]
 
 print("=" * 60)
@@ -26,9 +26,9 @@ missing_required = []
 for pkg in required_packages:
     try:
         __import__(pkg)
-        print(f"✅ {pkg}")
+        print(f"OK  {pkg}")
     except ImportError:
-        print(f"❌ {pkg} - MISSING!")
+        print(f"MISSING  {pkg}")
         missing_required.append(pkg)
 
 print("\n2. Checking optional packages...")
@@ -37,63 +37,53 @@ missing_optional = []
 for pkg in optional_packages:
     try:
         __import__(pkg)
-        print(f"✅ {pkg}")
+        print(f"OK  {pkg}")
     except ImportError:
-        print(f"⚠️  {pkg} - not installed (optional)")
+        print(f"OPTIONAL  {pkg} - not installed")
         missing_optional.append(pkg)
 
 print("\n3. Checking project structure...")
 print("-" * 60)
 project_files = [
-    'datalint/engine/base.py',
-    'datalint/engine/validators.py',
-    'setup.py',
-    'CODING.md'
+    "datalint/engine/base.py",
+    "datalint/engine/validators.py",
+    "datalint/engine/learner.py",
+    "pyproject.toml",
 ]
 missing_files = []
 for file in project_files:
     if os.path.exists(file):
-        print(f"✅ {file}")
+        print(f"OK  {file}")
     else:
-        print(f"❌ {file} - MISSING!")
+        print(f"MISSING  {file}")
         missing_files.append(file)
 
 print("\n4. Testing project imports...")
 print("-" * 60)
 try:
-    from datalint.engine.base import BaseValidator, ValidationResult, ValidationRunner
-    print("✅ datalint.engine.base imports OK")
+    from datalint.engine.base import BaseValidator, ValidationResult, ValidationRunner  # noqa: F401
+    from datalint.engine.validators import get_default_validators
+    from datalint.engine.learner import DataProfile, RuleLearner  # noqa: F401
+    print("OK  datalint imports work")
 except ImportError as e:
-    print(f"❌ Cannot import datalint.engine.base: {e}")
-
-try:
-    from datalint.engine.validators import check_missing_values
-    print("✅ datalint.engine.validators imports OK")
-except ImportError as e:
-    print(f"⚠️  datalint.engine.validators: {e} (may be expected if not implemented)")
+    print(f"MISSING  Cannot import datalint: {e}")
+    missing_required.append("datalint")
 
 print("\n" + "=" * 60)
 print("SUMMARY")
 print("=" * 60)
 
 if missing_required:
-    print(f"\n❌ ERROR: Missing required packages: {', '.join(missing_required)}")
-    print(f"\nInstall with:")
-    print(f"  pip install {' '.join(missing_required)}")
+    print(f"\nERROR: Missing required packages: {', '.join(missing_required)}")
+    print(f"\nInstall with:\n  pip install -e .")
     sys.exit(1)
 
 if missing_files:
-    print(f"\n⚠️  WARNING: Missing project files: {', '.join(missing_files)}")
+    print(f"\nWARNING: Missing project files: {', '.join(missing_files)}")
     print("Make sure you're running this from the project root directory")
 
 if missing_optional:
-    print(f"\nℹ️  INFO: Optional packages not installed: {', '.join(missing_optional)}")
-    print("These are recommended but not required:")
+    print(f"\nINFO: Optional packages not installed: {', '.join(missing_optional)}")
 
-print("\n✅ All required packages installed!")
-print("✅ Ready for offline development!")
-print("\nNext steps:")
-print("  1. Read CODING.md for implementation guide")
-print("  2. Start implementing validators, CLI, etc.")
-print("  3. Run tests: pytest tests/")
-
+print("\nOK: All required packages installed!")
+print("Run tests with: pytest")

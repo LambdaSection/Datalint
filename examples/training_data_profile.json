@@ -1,7 +1,9 @@
 {
+  "version": 1,
   "column_profiles": {
     "age": {
       "type": "numeric",
+      "missing_ratio": 0.0,
       "mean": 32.5,
       "std": 7.230337321161287,
       "min": 22.0,
@@ -14,10 +16,12 @@
       "outlier_bounds": [
         14.75,
         50.75
-      ]
+      ],
+      "outlier_ratio": 0.0
     },
     "income": {
       "type": "numeric",
+      "missing_ratio": 0.0,
       "mean": 57800.0,
       "std": 8891.943919451285,
       "min": 45000.0,
@@ -30,17 +34,23 @@
       "outlier_bounds": [
         38375.0,
         75375.0
-      ]
+      ],
+      "outlier_ratio": 0.0
     },
     "category": {
       "type": "categorical",
+      "missing_ratio": 0.0,
       "unique_count": 3,
       "most_common": {
         "A": 4,
         "B": 4,
         "C": 2
       },
-      "missing_ratio": 0.0
+      "categories": [
+        "A",
+        "B",
+        "C"
+      ]
     }
   },
   "correlations": {

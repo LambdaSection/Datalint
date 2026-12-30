@@ -1,0 +1,47 @@
+# Copy this workflow into .github/workflows/ of your own ML repository.
+# It shows how to gate a training dataset and an incoming batch with DataLint.
+name: Data quality gate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  datalint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install DataLint
+        run: pip install datalint
+
+      - name: Learn a profile from the reference/training dataset
+        run: |
+          datalint profile data/train.csv --learn --output datalint-profile.json
+
+      - name: Validate the incoming batch against the learned profile
+        run: |
+          datalint profile data/batch.csv \
+            --profile datalint-profile.json \
+            --format json --output datalint-report.json
+
+      - name: Run generic dataset checks (HTML report)
+        if: always()
+        run: |
+          datalint validate data/batch.csv \
+            --format html --output datalint-report.html
+
+      - name: Upload DataLint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: datalint-reports
+          path: |
+            datalint-profile.json
+            datalint-report.json
+            datalint-report.html
