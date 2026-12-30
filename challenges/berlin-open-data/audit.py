@@ -126,7 +126,6 @@ def parse_radzaehldaten(path: Path) -> dict:
         missing = zero = cells = empty_markers = none_markers = 0
         max_value = 0
         extra_rows = 0
-        extra_nonempty_rows = 0
         per_col_2025 = [{"missing": 0, "zero": 0, "n": 0, "sum": 0.0, "max": 0} for _ in range(cols)]
         rows_2013_here: list[tuple[datetime, tuple]] = []
 
@@ -138,8 +137,6 @@ def parse_radzaehldaten(path: Path) -> dict:
             vals = row[1:]
             if t.year != year:
                 extra_rows += 1
-                if any(v not in (None, "") for v in vals):
-                    extra_nonempty_rows += 1
                 if year == 2012 and t.year == 2013:
                     rows_2013_here.append((t, vals))
             is_2025 = year == 2025
@@ -197,14 +194,8 @@ def parse_radzaehldaten(path: Path) -> dict:
         sheets.append(entry)
 
         if year == 2012:
-            stored_2012_2013 = {t: vals for t, vals in rows_2013_here}
-        if year == 2013:
-            for t, vals12 in stored_2012_2013.items():
-                dup_2013["rows_2013_in_2012"] += 1
-                # 2013 sheet uses the same column order (checked in summary)
-                row13 = None
-                # build lookup after this loop instead
-            stored_2012_2013 = stored_2012_2013  # keep
+            stored_2012_2013 = dict(rows_2013_here)
+            dup_2013["rows_2013_in_2012"] = len(stored_2012_2013)
             dup_2013["nonempty_cells"] = sum(
                 1 for vals in stored_2012_2013.values() for v in vals if v not in (None, "")
             )
@@ -428,7 +419,10 @@ def bar_chart_svg(points: list[tuple[str, float]], unit: str = "%", max_value: f
     plot_w = width - pad_l - pad_r
     plot_h = height - pad_t - pad_b
     vals = [v for _, v in points]
-    vmax = max_value if max_value is not None else (max(vals) if vals else 1)
+    if max_value is not None:
+        vmax = max_value
+    else:
+        vmax = max(vals) if vals else 1
     vmax = max(vmax, 1e-9)
     n = max(1, len(points))
     slot = plot_w / n
@@ -442,8 +436,12 @@ def bar_chart_svg(points: list[tuple[str, float]], unit: str = "%", max_value: f
     for frac in (0.25, 0.5, 0.75, 1.0):
         y = pad_t + plot_h - frac * plot_h
         val = vmax * frac
-        parts.append(f'<line x1="{pad_l}" y1="{y:.1f}" x2="{width - pad_r}" y2="{y:.1f}" class="grid"/>')
-        parts.append(f'<text x="{pad_l - 6}" y="{y + 4:.1f}" class="tick" text-anchor="end">{val:.1f}</text>')
+        parts.extend(
+            [
+                f'<line x1="{pad_l}" y1="{y:.1f}" x2="{width - pad_r}" y2="{y:.1f}" class="grid"/>',
+                f'<text x="{pad_l - 6}" y="{y + 4:.1f}" class="tick" text-anchor="end">{val:.1f}</text>',
+            ]
+        )
     for i, (label, val) in enumerate(points):
         x_center = pad_l + slot * (i + 0.5)
         h = (val / vmax) * plot_h if vmax else 0
@@ -856,7 +854,7 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     print("Auditing Suchbegriffe ...")
-    df_search, search = flatten_searchterms(search_path)
+    _, search = flatten_searchterms(search_path)
     r_st = run_datalint(
         "validate", str(DERIVED / "searchterms_long.csv"), "--format", "json", "--output", str(OUTPUTS / "searchterms_validate.json")
     )
