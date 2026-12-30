@@ -39,13 +39,10 @@ def load_dataset(filepath: str, chunksize: Optional[int] = None) -> Union[pd.Dat
         if file_ext == '.csv':
             if chunksize:
                 return pd.read_csv(path, chunksize=chunksize)
-            
-            # Smart chunking for large files (>100MB)
-            if path.stat().st_size > 100 * 1024 * 1024:
-                click.echo("Large file detected, using chunked processing...")
-                return pd.read_csv(path, chunksize=10000)
-            
-            return pd.read_csv(path)
+
+            # low_memory=False keeps dtypes consistent across the file instead
+            # of silently splitting mixed columns into inferred chunks.
+            return pd.read_csv(path, low_memory=False)
 
         elif file_ext in ['.xlsx', '.xls']:
             return pd.read_excel(path)

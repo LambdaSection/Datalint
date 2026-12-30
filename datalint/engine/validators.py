@@ -29,6 +29,15 @@ class MissingValuesValidator(BaseValidator):
         return "missing_values"
 
     def validate(self, df: pd.DataFrame) -> ValidationResult:
+        if len(df) == 0:
+            return ValidationResult(
+                name=self.name,
+                status="failed",
+                message="Dataset is empty (0 rows)",
+                issues=["Dataset has 0 rows and cannot be used for training"],
+                recommendations=["Check the data source and reload the dataset"],
+            )
+
         missing_ratios = df.isnull().mean()
         problematic = missing_ratios[missing_ratios > self.threshold]
 
@@ -118,15 +127,19 @@ class OutlierValidator(BaseValidator):
         outlier_info = {}
 
         for col in numeric_cols:
-            Q1 = df[col].quantile(0.25)
-            Q3 = df[col].quantile(0.75)
+            clean = df[col].dropna()
+            if len(clean) == 0:
+                continue
+
+            Q1 = clean.quantile(0.25)
+            Q3 = clean.quantile(0.75)
             IQR = Q3 - Q1
 
             lower = Q1 - self.iqr_multiplier * IQR
             upper = Q3 + self.iqr_multiplier * IQR
 
-            outlier_mask = (df[col] < lower) | (df[col] > upper)
-            outlier_ratio = outlier_mask.mean()
+            outlier_mask = (clean < lower) | (clean > upper)
+            outlier_ratio = float(outlier_mask.mean())
 
             if outlier_ratio > self.threshold:
                 outlier_info[col] = {"ratio": outlier_ratio, "bounds": (lower, upper)}
@@ -187,7 +200,10 @@ class CorrelationValidator(BaseValidator):
 
         for i in range(len(corr_matrix.columns)):
             for j in range(i + 1, len(corr_matrix.columns)):
-                corr_val = abs(corr_matrix.iloc[i, j])
+                raw_val = corr_matrix.iloc[i, j]
+                if pd.isna(raw_val):
+                    continue
+                corr_val = abs(raw_val)
                 if corr_val > self.threshold:
                     high_corr_pairs.append(
                         (corr_matrix.columns[i], corr_matrix.columns[j], corr_val)

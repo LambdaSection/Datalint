@@ -67,7 +67,7 @@ class DropMissingRowsFixer(BaseFixer):
         return df.dropna()
 
 class FillMissingMeanFixer(BaseFixer):
-    """Fixes missing numeric values by filling with mean."""
+    """Fixes missing values: mean for numeric columns, mode for categorical ones."""
     
     @property
     def name(self) -> str:
@@ -81,9 +81,16 @@ class FillMissingMeanFixer(BaseFixer):
         cols_to_fix = result.details.get("missing_ratios", {}).keys()
         
         for col in cols_to_fix:
+            if col not in df_clean.columns:
+                continue
             if pd.api.types.is_numeric_dtype(df_clean[col]):
                 mean_val = df_clean[col].mean()
-                df_clean[col] = df_clean[col].fillna(mean_val)
+                if pd.notna(mean_val):
+                    df_clean[col] = df_clean[col].fillna(mean_val)
+            else:
+                modes = df_clean[col].mode(dropna=True)
+                if not modes.empty:
+                    df_clean[col] = df_clean[col].fillna(modes.iloc[0])
                 
         return df_clean
 
@@ -104,7 +111,7 @@ class RemoveOutliersFixer(BaseFixer):
         for col, info in outlier_info.items():
             lower, upper = info["bounds"]
             # Filter to keep only values within bounds (or NaN, which this fixer ignores)
-            mask = (df_clean[col] >= lower) & (df_clean[col] <= upper) | df_clean[col].isna()
+            mask = ((df_clean[col] >= lower) & (df_clean[col] <= upper)) | df_clean[col].isna()
             df_clean = df_clean[mask]
             
         return df_clean
