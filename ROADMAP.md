@@ -131,3 +131,12 @@
 - Let release-please publish the next version, verify the PyPI workflow
 - Gather real adoption signals (downloads, GitHub issues/stars, user feedback)
 - Prepare community launch once the release is live
+
+### Challenge-driven validation track
+See [`challenges/README.md`](challenges/README.md) — prove DataLint on known complex
+data problems while building it, and turn each challenge into evidence, a product
+gap, and a public artifact.
+- L1 Titanic: DONE (7/7 injected bugs, 0 false positives)
+- L2 Kaggle Spaceship Titanic: NEXT
+- L5 live competitions: Kaggle Playground, **Zindi**, DrivenData, DataFest, EU Datathon
+

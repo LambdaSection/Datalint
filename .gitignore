@@ -43,6 +43,11 @@ decision-memo.md
 examples/.cache/
 # --- end local example cache ---
 
+# --- challenge track (raw data must never be committed) ---
+challenges/.cache/
+challenges/data/
+# --- end challenge track ---
+
 # --- kuro-rules private research ---
 mom_test_results.md
 mom_test_script.md
