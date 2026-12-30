@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.0](https://github.com/LambdaSection/Datalint/compare/v0.2.0...v0.3.0) (2026-12-30)
+
+
+### Features
+
+* strengthen data drift detection, clean repo, add real-world validation ([8200acd](https://github.com/LambdaSection/Datalint/commit/8200acdbba1b48aac8b6bfd48e7863cf470544d9))
+
+
+### Bug Fixes
+
+* **engine:** strengthen profile drift detection and CI exit codes ([b4c7b90](https://github.com/LambdaSection/Datalint/commit/b4c7b901f0d7b742f9e4f4cf65811a3a8c26138e))
+* **examples:** document HTTPS guard for dataset download (bandit B310) ([5132178](https://github.com/LambdaSection/Datalint/commit/51321786e4bf42798460d13cfb96dabaaaedb518))
+
+
+### Documentation
+
+* add real-world dogfood report and refresh roadmap ([f99f73c](https://github.com/LambdaSection/Datalint/commit/f99f73c0cb4d052b27f584d5ec26b206422dcb54))
+
 ## [0.2.0](https://github.com/LambdaSection/Datalint/compare/v0.1.0...v0.2.0) (2026-10-08)
 
 
