@@ -1,0 +1,21 @@
+{
+  "retrieved_utc": "2026-12-30T02:11:45+00:00",
+  "radzaehldaten": {
+    "name": "Radzahldaten in Berlin",
+    "page": "https://daten.berlin.de/datensaetze/radzahldaten-in-berlin",
+    "download_url": "https://www.berlin.de/sen/uvk/_assets/verkehr/verkehrsplanung/radverkehr/weitere-radinfrastruktur/zaehlstellen-und-fahrradbarometer/gesamtdatei-stundenwerte.xlsx?ts=1737968619",
+    "license": "Datenlizenz Deutschland - Zero - Version 2.0 (dl-de-zero-2.0)",
+    "attribution": "Radzahldaten in Berlin",
+    "sha256": "2c6e86af0f2d3b2d899ff4b03793a8a02ead03bc6fefd34232f00da8f59d89b5",
+    "bytes": 17842671
+  },
+  "searchterms": {
+    "name": "Suchbegriffe daten.berlin.de",
+    "page": "https://daten.berlin.de/datensaetze/suchbegriffe-daten-berlin-de",
+    "download_url": "https://raw.githubusercontent.com/berlinonline/berlin_dataportal_searchterms/main/data/target/daten_berlin_de.searchterms.json",
+    "license": "CC BY 3.0 DE",
+    "attribution": "Suchbegriffe daten.berlin.de",
+    "sha256": "53cc406325374723f13bc6b1d7a37322d147d2ac3945b63adf1f8bb3fbf76387",
+    "bytes": 13509364
+  }
+}

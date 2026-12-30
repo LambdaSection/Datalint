@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berlin Open Data Quality Audit — DataLint</title>
+<style>
+:root{--ink:#13213c;--muted:#4a5568;--paper:#fbfaf6;--card:#ffffff;--accent:#0b5d4b;--accent2:#1f4e8c;--warn:#8a4b08;--fail:#9b1c1c;--line:#d8d5cc;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.55}
+header{background:var(--ink);color:#fff;padding:2.6rem 1.2rem 2.2rem}
+.wrap{max-width:1020px;margin:0 auto;padding:0 1.1rem}
+header .wrap{padding:0 1.1rem}
+h1{font-size:2rem;line-height:1.15;margin:0 0 .5rem;letter-spacing:-.01em}
+.sub{color:#dbe4f0;font-size:1.08rem;margin:0 0 1rem}
+.meta{color:#b9c6da;font-size:.85rem}
+main{padding:2rem 0 3rem}
+h2{font-size:1.45rem;margin:2.4rem 0 .6rem;border-bottom:2px solid var(--ink);padding-bottom:.3rem}
+h3{font-size:1.1rem;margin:1.6rem 0 .4rem}
+p{margin:.5rem 0 .9rem}
+.lead{font-size:1.08rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;margin:1.2rem 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem}
+.card .num{font-size:1.65rem;font-weight:700;letter-spacing:-.02em;display:block}
+.card .lbl{color:var(--muted);font-size:.86rem}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:.9rem 1.1rem;margin:1rem 0}
+.box.warn{border-left-color:var(--warn)}
+.box.fail{border-left-color:var(--fail)}
+.box h3{margin:.1rem 0 .3rem}
+table{border-collapse:collapse;width:100%;margin:.7rem 0 1.2rem;background:var(--card);font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.42rem .55rem;text-align:left;vertical-align:top}
+thead th{background:#eef0ec}
+.tag{display:inline-block;padding:.05rem .45rem;border-radius:4px;font-size:.78rem;font-weight:700;border:1px solid currentColor}
+.ok{color:var(--accent)} .warn{color:var(--warn)} .bad{color:var(--fail)}
+figure{margin:1rem 0 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.8rem}
+figcaption{color:var(--muted);font-size:.85rem;margin-top:.3rem}
+svg.chart{width:100%;height:auto;display:block}
+svg .axis{stroke:var(--ink);stroke-width:1.2}
+svg .grid{stroke:#e2dfd6;stroke-width:1}
+svg .bar{fill:var(--accent2)}
+svg .tick{fill:var(--muted);font-size:10px}
+svg .value{fill:var(--ink);font-size:10px;font-weight:600}
+.hbar td,.hbar th{vertical-align:middle}
+.barwrap{display:flex;align-items:center;gap:.5rem;min-width:180px}
+.barfill{display:inline-block;height:12px;background:var(--accent2);border-radius:2px}
+.barval{font-weight:700;font-size:.86rem;white-space:nowrap}
+.muted{color:var(--muted);font-size:.82rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:720px){.two-col{grid-template-columns:1fr}}
+ul{margin:.4rem 0 .9rem;padding-left:1.2rem}
+li{margin:.22rem 0}
+code{background:#ecebe5;padding:.08rem .3rem;border-radius:3px;font-size:.87em}
+footer{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--muted);font-size:.86rem}
+a{color:var(--accent2)}
+@media print{header{background:#fff;color:#000;border-bottom:2px solid #000}.sub,.meta{color:#333}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Berlin Open Data Quality Audit<br><span style="font-weight:400;font-size:1.25rem">Datenqualitäts-Audit Berliner Open Data</span></h1>
+    <p class="sub">What DataLint finds in two open datasets from daten.berlin.de — before you analyse or model them.</p>
+    <p class="meta">DataLint Open Data Ideas Competition Berlin 2026/27 · data retrieved 2026-12-30 ·
+    DataLint 0.3.0 · code MIT · content CC BY 4.0</p>
+  </div>
+</header>
+<main class="wrap">
+  <p class="lead"><strong>Kurzfassung (DE):</strong> Diese Datenstory prüft zwei Datensätze von daten.berlin.de mit DataLint:
+  die <em>Radzähldaten in Berlin</em> (Stundenwerte 2012–2025) und die <em>Suchbegriffe daten.berlin.de</em>.
+  Sie zeigt Datenlücken, Schema-Drift, irreführende Nullwerte und Formatprobleme — und gibt konkrete Verbesserungsvorschläge
+  an die datenhaltenden Stellen. Alle Schritte sind mit <code>audit.py</code> reproduzierbar.</p>
+
+  <div class="cards">
+    <div class="card"><span class="num">14</span><span class="lbl">year sheets audited (2012–2025)</span></div>
+    <div class="card"><span class="num">39</span><span class="lbl">unique bike-count stations</span></div>
+    <div class="card"><span class="num">3,699,406</span><span class="lbl">hourly cells checked (31.7% missing)</span></div>
+    <div class="card"><span class="num">80,931</span><span class="lbl">month–term rows (43,880 terms)</span></div>
+    <div class="card"><span class="num">7</span><span class="lbl">columns drifting 2024 → 2025</span></div>
+  </div>
+
+  <h2>Why this matters — and what DataLint is</h2>
+  <p>Berlin publishes more than 2,600 open datasets. Before anyone trains a model or builds a dashboard on them,
+  the data has to be trustworthy: complete, consistent over time, and unambiguous. <strong>DataLint</strong> is an
+  open-source Python tool that validates datasets (<code>datalint validate</code>) and learns a statistical profile
+  from a reference period to detect drift in new batches (<code>datalint profile --learn</code> / <code>--profile</code>).
+  We applied it to one civic dataset and one portal dataset — and checked the findings against the actual data.</p>
+
+  <h2>Case 1 — Radzähldaten in Berlin (hourly bike counts)</h2>
+  <p>Source: <a href="https://daten.berlin.de/datensaetze/radzahldaten-in-berlin">Radzähldaten in Berlin</a> (XLSX workbook, 17.8 MB, 16 sheets: notes, legend,
+  station metadata, one sheet per year 2012–2025). License: Datenlizenz Deutschland – Zero – Version 2.0.</p>
+
+  <h3>1. Automated checks: <code>datalint validate</code> on 2025</h3>
+  <p>We parsed the 2025 year sheet into a tidy CSV (35 station columns, 8,760 hourly rows) and ran DataLint
+  (exit code 1 = failed).</p>
+  <table>
+    <thead><tr><th scope="col">Check</th><th scope="col">Status</th><th scope="col">Message</th><th scope="col">Issues</th></tr></thead>
+    <tbody><tr><td><code>missing_values</code></td><td><span class="tag bad">failed</span></td><td>Found 2 columns with &gt;5% missing</td><td>Column &#x27;04-MI-NO&#x27; has 22.6% missing values; Column &#x27;19-TS-MON&#x27; has 25.4% missing values</td></tr><tr><td><code>data_types</code></td><td><span class="tag ok">passed</span></td><td>All columns have consistent data types</td><td></td></tr><tr><td><code>outliers</code></td><td><span class="tag warn">warning</span></td><td>Found 1 columns with excessive outliers</td><td>Column &#x27;04-MI-NO&#x27; has 13.6% outliers</td></tr><tr><td><code>correlations</code></td><td><span class="tag warn">warning</span></td><td>Found 21 highly correlated pairs</td><td>&#x27;02-MI-JAN-N&#x27; and &#x27;03-MI-SAN-O&#x27; correlation: 0.972; &#x27;02-MI-JAN-N&#x27; and &#x27;05-FK-OBB-O&#x27; correlation: 0.954; &#x27;02-MI-JAN-N&#x27; and &#x27;18-TS-YOR-O&#x27; correlation: 0.955; &#x27;02-MI-JAN-N&#x27; and &#x27;21-NK-MAY&#x27; correlation: 0.957</td></tr><tr><td><code>constant_columns</code></td><td><span class="tag ok">passed</span></td><td>No constant columns found</td><td></td></tr></tbody>
+  </table>
+  <div class="box fail">
+    <h3>What DataLint catches immediately</h3>
+    <ul>
+      <li><strong>Two stations have >20% missing hours in 2025</strong>: <code>04-MI-NO</code> 22.6% and <code>19-TS-MON</code> 25.4%.</li>
+      <li><strong>21 station pairs correlate above 0.95</strong> — useful for feature selection, and a reminder that stations measure the same city rhythm.</li>
+      <li><strong>Zero-inflated outlier warning</strong>: <code>04-MI-NO</code> shows 13.6% "outliers" because its many zeros pull the IQR bounds down to [-33, 55] — zero is overloaded (see below; tracked in issue #14).</li>
+    </ul>
+  </div>
+
+  <figure><svg class="chart" viewBox="0 0 760 260" role="img" aria-label="Bar chart: 2012: 96.47%, 2013: 96.15%, 2014: 96.15%, 2015: 63.29%, 2016: 16.24%, 2017: 0.32%, 2018: 0.01%, 2019: 0.01%, 2020: 0.86%, 2021: 14.12%, 2022: 15.84%, 2023: 7.82%, 2024: 1.91%, 2025: 1.44%">
+<line x1="48" y1="218" x2="748" y2="218" class="axis"/>
+<line x1="48" y1="169.5" x2="748" y2="169.5" class="grid"/>
+<text x="42" y="173.5" class="tick" text-anchor="end">24.1</text>
+<line x1="48" y1="121.0" x2="748" y2="121.0" class="grid"/>
+<text x="42" y="125.0" class="tick" text-anchor="end">48.2</text>
+<line x1="48" y1="72.5" x2="748" y2="72.5" class="grid"/>
+<text x="42" y="76.5" class="tick" text-anchor="end">72.4</text>
+<line x1="48" y1="24.0" x2="748" y2="24.0" class="grid"/>
+<text x="42" y="28.0" class="tick" text-anchor="end">96.5</text>
+<rect x="57.5" y="24.0" width="31.0" height="194.0" rx="2" class="bar"/>
+<text x="73.0" y="20.0" class="value" text-anchor="middle">96.5%</text>
+<text x="73.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 73.0 234)">2012</text>
+<rect x="107.5" y="24.6" width="31.0" height="193.4" rx="2" class="bar"/>
+<text x="123.0" y="20.6" class="value" text-anchor="middle">96.2%</text>
+<text x="123.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 123.0 234)">2013</text>
+<rect x="157.5" y="24.6" width="31.0" height="193.4" rx="2" class="bar"/>
+<text x="173.0" y="20.6" class="value" text-anchor="middle">96.2%</text>
+<text x="173.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 173.0 234)">2014</text>
+<rect x="207.5" y="90.7" width="31.0" height="127.3" rx="2" class="bar"/>
+<text x="223.0" y="86.7" class="value" text-anchor="middle">63.3%</text>
+<text x="223.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 223.0 234)">2015</text>
+<rect x="257.5" y="185.3" width="31.0" height="32.7" rx="2" class="bar"/>
+<text x="273.0" y="181.3" class="value" text-anchor="middle">16.2%</text>
+<text x="273.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 273.0 234)">2016</text>
+<rect x="307.5" y="217.4" width="31.0" height="0.6" rx="2" class="bar"/>
+<text x="323.0" y="213.4" class="value" text-anchor="middle">0.3%</text>
+<text x="323.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 323.0 234)">2017</text>
+<rect x="357.5" y="218.0" width="31.0" height="0.5" rx="2" class="bar"/>
+<text x="373.0" y="214.0" class="value" text-anchor="middle">0.0%</text>
+<text x="373.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 373.0 234)">2018</text>
+<rect x="407.5" y="218.0" width="31.0" height="0.5" rx="2" class="bar"/>
+<text x="423.0" y="214.0" class="value" text-anchor="middle">0.0%</text>
+<text x="423.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 423.0 234)">2019</text>
+<rect x="457.5" y="216.3" width="31.0" height="1.7" rx="2" class="bar"/>
+<text x="473.0" y="212.3" class="value" text-anchor="middle">0.9%</text>
+<text x="473.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 473.0 234)">2020</text>
+<rect x="507.5" y="189.6" width="31.0" height="28.4" rx="2" class="bar"/>
+<text x="523.0" y="185.6" class="value" text-anchor="middle">14.1%</text>
+<text x="523.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 523.0 234)">2021</text>
+<rect x="557.5" y="186.1" width="31.0" height="31.9" rx="2" class="bar"/>
+<text x="573.0" y="182.1" class="value" text-anchor="middle">15.8%</text>
+<text x="573.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 573.0 234)">2022</text>
+<rect x="607.5" y="202.3" width="31.0" height="15.7" rx="2" class="bar"/>
+<text x="623.0" y="198.3" class="value" text-anchor="middle">7.8%</text>
+<text x="623.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 623.0 234)">2023</text>
+<rect x="657.5" y="214.2" width="31.0" height="3.8" rx="2" class="bar"/>
+<text x="673.0" y="210.2" class="value" text-anchor="middle">1.9%</text>
+<text x="673.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 673.0 234)">2024</text>
+<rect x="707.5" y="215.1" width="31.0" height="2.9" rx="2" class="bar"/>
+<text x="723.0" y="211.1" class="value" text-anchor="middle">1.4%</text>
+<text x="723.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 723.0 234)">2025</text>
+</svg>
+    <figcaption>Missing cells per year sheet (%), computed over real station columns only.
+    Early years are dominated by stations not yet installed; 2021–2022 still have ~14–16% missing values;
+    2024–2025 drop below 2%.</figcaption>
+  </figure>
+
+  <figure><svg class="chart" viewBox="0 0 760 260" role="img" aria-label="Bar chart: 2012: 0.04%, 2013: 0.05%, 2014: 0.05%, 2015: 0.43%, 2016: 1.66%, 2017: 2.47%, 2018: 3.08%, 2019: 10.46%, 2020: 9.1%, 2021: 3.15%, 2022: 3.87%, 2023: 2.29%, 2024: 2.97%, 2025: 4.4%">
+<line x1="48" y1="218" x2="748" y2="218" class="axis"/>
+<line x1="48" y1="169.5" x2="748" y2="169.5" class="grid"/>
+<text x="42" y="173.5" class="tick" text-anchor="end">2.6</text>
+<line x1="48" y1="121.0" x2="748" y2="121.0" class="grid"/>
+<text x="42" y="125.0" class="tick" text-anchor="end">5.2</text>
+<line x1="48" y1="72.5" x2="748" y2="72.5" class="grid"/>
+<text x="42" y="76.5" class="tick" text-anchor="end">7.8</text>
+<line x1="48" y1="24.0" x2="748" y2="24.0" class="grid"/>
+<text x="42" y="28.0" class="tick" text-anchor="end">10.5</text>
+<rect x="57.5" y="217.3" width="31.0" height="0.7" rx="2" class="bar"/>
+<text x="73.0" y="213.3" class="value" text-anchor="middle">0.0%</text>
+<text x="73.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 73.0 234)">2012</text>
+<rect x="107.5" y="217.1" width="31.0" height="0.9" rx="2" class="bar"/>
+<text x="123.0" y="213.1" class="value" text-anchor="middle">0.1%</text>
+<text x="123.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 123.0 234)">2013</text>
+<rect x="157.5" y="217.1" width="31.0" height="0.9" rx="2" class="bar"/>
+<text x="173.0" y="213.1" class="value" text-anchor="middle">0.1%</text>
+<text x="173.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 173.0 234)">2014</text>
+<rect x="207.5" y="210.0" width="31.0" height="8.0" rx="2" class="bar"/>
+<text x="223.0" y="206.0" class="value" text-anchor="middle">0.4%</text>
+<text x="223.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 223.0 234)">2015</text>
+<rect x="257.5" y="187.2" width="31.0" height="30.8" rx="2" class="bar"/>
+<text x="273.0" y="183.2" class="value" text-anchor="middle">1.7%</text>
+<text x="273.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 273.0 234)">2016</text>
+<rect x="307.5" y="172.2" width="31.0" height="45.8" rx="2" class="bar"/>
+<text x="323.0" y="168.2" class="value" text-anchor="middle">2.5%</text>
+<text x="323.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 323.0 234)">2017</text>
+<rect x="357.5" y="160.9" width="31.0" height="57.1" rx="2" class="bar"/>
+<text x="373.0" y="156.9" class="value" text-anchor="middle">3.1%</text>
+<text x="373.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 373.0 234)">2018</text>
+<rect x="407.5" y="24.0" width="31.0" height="194.0" rx="2" class="bar"/>
+<text x="423.0" y="20.0" class="value" text-anchor="middle">10.5%</text>
+<text x="423.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 423.0 234)">2019</text>
+<rect x="457.5" y="49.2" width="31.0" height="168.8" rx="2" class="bar"/>
+<text x="473.0" y="45.2" class="value" text-anchor="middle">9.1%</text>
+<text x="473.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 473.0 234)">2020</text>
+<rect x="507.5" y="159.6" width="31.0" height="58.4" rx="2" class="bar"/>
+<text x="523.0" y="155.6" class="value" text-anchor="middle">3.1%</text>
+<text x="523.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 523.0 234)">2021</text>
+<rect x="557.5" y="146.2" width="31.0" height="71.8" rx="2" class="bar"/>
+<text x="573.0" y="142.2" class="value" text-anchor="middle">3.9%</text>
+<text x="573.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 573.0 234)">2022</text>
+<rect x="607.5" y="175.5" width="31.0" height="42.5" rx="2" class="bar"/>
+<text x="623.0" y="171.5" class="value" text-anchor="middle">2.3%</text>
+<text x="623.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 623.0 234)">2023</text>
+<rect x="657.5" y="162.9" width="31.0" height="55.1" rx="2" class="bar"/>
+<text x="673.0" y="158.9" class="value" text-anchor="middle">3.0%</text>
+<text x="673.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 673.0 234)">2024</text>
+<rect x="707.5" y="136.4" width="31.0" height="81.6" rx="2" class="bar"/>
+<text x="723.0" y="132.4" class="value" text-anchor="middle">4.4%</text>
+<text x="723.0" y="234" class="tick" text-anchor="middle" transform="rotate(-35 723.0 234)">2025</text>
+</svg>
+    <figcaption>Share of cells with value 0 per year (%). The legend documents 0 as „keine (0) oder unplausible Zähldaten“ —
+    so a valid count of zero bikes and a missing/invalid measurement are indistinguishable.</figcaption>
+  </figure>
+
+  <h3>2. Schema drift across sheets (2012–2025)</h3>
+  <p>The workbook is not one stable table: the number of columns changes from 27 to 38 and back to 36,
+  headers switch from <code>STATION 01.04.2015</code> to <code>STATION↵16.12.2021</code> (newline added in 2022),
+  some sheets carry trailing empty columns (2021: 2, 2023: 4) and station sets change over time:
+  2021: +3: 02-MI-AL-W, 14-CW-JU-O, 14-CW-JU-W | 2022: +1: 02-PA-SE-N | 2023: +5: 01-MI-AL-W, 03-SP-NO-O, 03-SP-NO-W, 04-MI-NO…; −2: 02-MI-AL-W, 02-PA-SE-N | 2024: +4: 07-FK-ST, 09-PA-SA-S, 16-SP-NO-O, 16-SP-NO-W; −2: 03-SP-NO-O, 03-SP-NO-W.</p>
+  <p><strong>Duplicate period:</strong> the sheet <code>Jahresdatei 2012</code> contains 17,544 rows:
+  all of 2012 <em>plus</em> all of 2013 (8,760 hours). The 2013 block has 8,760 non-empty cells and
+  8,760 are <strong>identical</strong> to the separate <code>Jahresdatei 2013</code> sheet
+  (0 differences) — 2013 is duplicated.</p>
+  <details><summary>Full per-year table (rows, stations, missing, zeros, header newline, missing hours)</summary>
+  <table>
+    <thead><tr><th>Year</th><th>Rows</th><th>Stations</th><th>Missing</th><th>Zeros</th><th>Header newline</th><th>Missing hours vs calendar</th></tr></thead>
+    <tbody><tr><td>2012</td><td>17,544</td><td>26</td><td>96.47%</td><td>0.04%</td><td>no</td><td>0</td></tr><tr><td>2013</td><td>8,760</td><td>26</td><td>96.15%</td><td>0.05%</td><td>no</td><td>0</td></tr><tr><td>2014</td><td>8,760</td><td>26</td><td>96.15%</td><td>0.05%</td><td>no</td><td>0</td></tr><tr><td>2015</td><td>8,760</td><td>26</td><td>63.29%</td><td>0.43%</td><td>no</td><td>0</td></tr><tr><td>2016</td><td>8,784</td><td>26</td><td>16.24%</td><td>1.66%</td><td>no</td><td>0</td></tr><tr><td>2017</td><td>8,760</td><td>26</td><td>0.32%</td><td>2.47%</td><td>no</td><td>0</td></tr><tr><td>2018</td><td>8,760</td><td>26</td><td>0.01%</td><td>3.08%</td><td>no</td><td>0</td></tr><tr><td>2019</td><td>8,759</td><td>26</td><td>0.01%</td><td>10.46%</td><td>no</td><td>1</td></tr><tr><td>2020</td><td>8,784</td><td>26</td><td>0.86%</td><td>9.10%</td><td>no</td><td>0</td></tr><tr><td>2021</td><td>8,760</td><td>29</td><td>14.12%</td><td>3.15%</td><td>no</td><td>0</td></tr><tr><td>2022</td><td>8,760</td><td>30</td><td>15.84%</td><td>3.87%</td><td>yes</td><td>0</td></tr><tr><td>2023</td><td>8,760</td><td>33</td><td>7.82%</td><td>2.29%</td><td>yes</td><td>0</td></tr><tr><td>2024</td><td>8,784</td><td>35</td><td>1.91%</td><td>2.97%</td><td>yes</td><td>0</td></tr><tr><td>2025</td><td>8,760</td><td>35</td><td>1.44%</td><td>4.40%</td><td>yes</td><td>0</td></tr></tbody>
+  </table></details>
+
+  <h3>3. Drift detection: profile learned on 2024, validated on 2025</h3>
+  <p><code>datalint profile 2024 --learn</code> then <code>datalint profile 2025 --profile</code>:
+  overall score <strong>0.930</strong>, <strong>7 of 36 columns failed</strong>
+  (exit code 1).</p>
+  <table>
+    <thead><tr><th scope="col">Column</th><th scope="col">Drift findings 2025 vs 2024</th></tr></thead>
+    <tbody><tr><td><code>02-MI-JAN-S</code></td><td>Column &#x27;02-MI-JAN-S&#x27;: mean shifted significantly from training data (expected ~77.19); Column &#x27;02-MI-JAN-S&#x27;: high outlier ratio: 14.0%</td></tr><tr><td><code>04-MI-NO</code></td><td>Column &#x27;04-MI-NO&#x27;: missing ratio increased from 0.0% to 22.6%; Column &#x27;04-MI-NO&#x27;: mean shifted significantly from training data (expected ~51.67)</td></tr><tr><td><code>10-PA-BER-S</code></td><td>Column &#x27;10-PA-BER-S&#x27;: values fall outside the learned range [0.0, 580.0]</td></tr><tr><td><code>15-SP-KLO-S</code></td><td>Column &#x27;15-SP-KLO-S&#x27;: values fall outside the learned range [0.0, 113.0]; Column &#x27;15-SP-KLO-S&#x27;: high outlier ratio: 3.2%</td></tr><tr><td><code>16-SP-NO-W</code></td><td>Column &#x27;16-SP-NO-W&#x27;: values fall outside the learned range [0.0, 114.0]</td></tr><tr><td><code>18-TS-YOR-W</code></td><td>Column &#x27;18-TS-YOR-W&#x27;: values fall outside the learned range [0.0, 501.0]</td></tr><tr><td><code>19-TS-MON</code></td><td>Column &#x27;19-TS-MON&#x27;: missing ratio increased from 0.0% to 25.4%</td></tr></tbody>
+  </table>
+
+  <h3>4. The traps a purely automated check misses</h3>
+  <div class="box warn">
+    <h3>Data-quality findings from the workbook itself</h3>
+    <ul>
+      <li><strong>Zero is ambiguous:</strong> the legend says 0 = no or implausible counting data, yet 0 also looks like
+      a normal night-time count. In 2025, 4.4% of all cells are 0 (13,492 cells); in 2019 it was 10.5%. Treating 0 as a
+      real count biases every station total and mean.</li>
+      <li><strong>Missing markers change across sheets:</strong> <code>None</code>-only in 2012–2013 and 2020–2025,
+      empty string <code>''</code>-only in 2014–2019, mixed in 2019 and 2025. Exporting to CSV or loading with a
+      different reader can silently turn one into the other.</li>
+      <li><strong>Reconstructed values are hidden in Excel formatting:</strong> the legend says gaps/erroneous values were
+      filled by reconstruction (shown as a styled example value). Once exported to CSV, imputed and measured values are
+      indistinguishable.</li>
+      <li><strong>Headers mix metadata:</strong> station code and commissioning date share one cell
+      (<code>04-MI-NO 16.10.2023</code>), with a line break from 2022 onward — not machine-readable column names.</li>
+      <li><strong>Station churn:</strong> 39 unique stations over 14 years; 2 stations dropped in 2023
+      (<code>02-MI-AL-W</code>, <code>02-PA-SE-N</code>) and 2 in 2024 (<code>03-SP-NO-O</code>, <code>03-SP-NO-W</code>).</li>
+    </ul>
+  </div>
+
+  <h3>Top stations by missing share in 2025</h3>
+  <table class="hbar"><thead><tr><th scope="col">Item</th><th scope="col">Share</th></tr></thead><tbody>
+<tr><th scope="row">19-TS-MON</th><td><div class="barwrap"><span class="barfill" style="width:100.0%"></span><span class="barval">25.4%</span></div><span class="muted">5.24% zeros, mean 133.99</span></td></tr>
+<tr><th scope="row">04-MI-NO</th><td><div class="barwrap"><span class="barfill" style="width:88.8%"></span><span class="barval">22.6%</span></div><span class="muted">42.79% zeros, mean 19.38</span></td></tr>
+<tr><th scope="row">06-FK-FRA-W</th><td><div class="barwrap"><span class="barfill" style="width:7.4%"></span><span class="barval">1.9%</span></div><span class="muted">0.37% zeros, mean 93.72</span></td></tr>
+<tr><th scope="row">05-FK-OBB-O</th><td><div class="barwrap"><span class="barfill" style="width:2.0%"></span><span class="barval">0.3%</span></div><span class="muted">0.0% zeros, mean 239.01</span></td></tr>
+<tr><th scope="row">01-MI-AL-W</th><td><div class="barwrap"><span class="barfill" style="width:2.0%"></span><span class="barval">0.0%</span></div><span class="muted">0.32% zeros, mean 126.98</span></td></tr>
+<tr><th scope="row">02-MI-JAN-N</th><td><div class="barwrap"><span class="barfill" style="width:2.0%"></span><span class="barval">0.0%</span></div><span class="muted">0.06% zeros, mean 144.0</span></td></tr>
+<tr><th scope="row">02-MI-JAN-S</th><td><div class="barwrap"><span class="barfill" style="width:2.0%"></span><span class="barval">0.0%</span></div><span class="muted">0.1% zeros, mean 138.9</span></td></tr>
+<tr><th scope="row">03-MI-SAN-O</th><td><div class="barwrap"><span class="barfill" style="width:2.0%"></span><span class="barval">0.0%</span></div><span class="muted">0.84% zeros, mean 89.79</span></td></tr>
+</tbody></table>
+
+  <h3>Product gap found in DataLint itself</h3>
+  <p>Running <code>datalint validate radzahldaten_stundenwerte.xlsx</code> directly loads the first sheet
+  (<code>Hinweise</code>, 40 rows × 2 columns) instead of a
+  data sheet: DataLint 0.3.0 has no Excel sheet selection. Our pipeline therefore parses sheets explicitly and writes
+  a tidy CSV first. Tracked as GitHub issue #15.</p>
+
+  <h2>Case 2 — Suchbegriffe daten.berlin.de (portal search terms)</h2>
+  <p>Source: <a href="https://daten.berlin.de/datensaetze/suchbegriffe-daten-berlin-de">Suchbegriffe daten.berlin.de</a> via the public
+  <a href="https://github.com/berlinonline/berlin_dataportal_searchterms">berlinonline repository</a>
+  (CC BY 3.0 DE). The JSON file (94 months, 2019-02 → 2026-11,
+  snapshot 2026-12-29T14:43:07.172740+01:00, source Webtrekk) nests terms by month with impressions, visits,
+  average page duration and exit rate. We flattened it to 80,931 rows
+  (43,880 unique terms) and ran DataLint.</p>
+
+  <h3>DataLint result: statistically clean, semantically noisy</h3>
+  <div class="box">
+    <ul>
+      <li><strong>Missing values / types:</strong> none — all 80,931 rows have all 4 metrics
+      (0 missing, 0 duplicate month–term pairs).</li>
+      <li><strong>DataLint warnings:</strong> Found 4 columns with excessive outliers and
+      Found 1 highly correlated pairs — expected for a long-tail term distribution
+      (57.6% of rows have exactly one impression;
+      81.6% of terms appear in only one month).</li>
+    </ul>
+  </div>
+  <table>
+    <thead><tr><th>DataLint check</th><th>Status</th><th>Message</th></tr></thead>
+    <tbody><tr><td><code>missing_values</code></td><td>passed</td><td>No excessive missing values found</td></tr><tr><td><code>data_types</code></td><td>passed</td><td>All columns have consistent data types</td></tr><tr><td><code>outliers</code></td><td>warning</td><td>Found 4 columns with excessive outliers</td></tr><tr><td><code>correlations</code></td><td>warning</td><td>Found 1 highly correlated pairs</td></tr><tr><td><code>constant_columns</code></td><td>passed</td><td>No constant columns found</td></tr></tbody>
+  </table>
+
+  <h3>What automated statistics cannot see</h3>
+  <div class="box warn">
+    <h3>Semantic data-quality findings</h3>
+    <ul>
+      <li><strong>Placeholder term:</strong> <code>0000000000</code> appears in 28 months and
+      collects 144,614 impressions — it would be the #1 "search term" if ranked naively.</li>
+      <li><strong>URL-encoded terms are not decoded:</strong> 3,722 terms
+      (4,242 month–term rows) contain <code>%20</code>, e.g.
+      <code>gender%20datenreport</code> (1,332 impressions) — same search as "gender datenreport", counted separately.</li>
+      <li><strong>No normalisation:</strong> 3,600 groups of terms differ only by case or
+      surrounding whitespace (17 rows have whitespace), splitting one query into several strings.</li>
+      <li><strong>No documented cutoff for bots/low-volume terms</strong> and no schema version; monthly term counts vary
+      from 309 to 2190 (median 679).</li>
+    </ul>
+  </div>
+  <h3>Top real search terms (excluding the placeholder)</h3>
+  <table class="hbar"><thead><tr><th scope="col">Item</th><th scope="col">Share</th></tr></thead><tbody>
+<tr><th scope="row">verkehr</th><td><div class="barwrap"><span class="barfill" style="width:100.0%"></span><span class="barval">2190.0</span></div><span class="muted">898 visits</span></td></tr>
+<tr><th scope="row">fahrrad</th><td><div class="barwrap"><span class="barfill" style="width:77.3%"></span><span class="barval">1692.0</span></div><span class="muted">941 visits</span></td></tr>
+<tr><th scope="row">alkis</th><td><div class="barwrap"><span class="barfill" style="width:75.5%"></span><span class="barval">1654.0</span></div><span class="muted">653 visits</span></td></tr>
+<tr><th scope="row">einwohner</th><td><div class="barwrap"><span class="barfill" style="width:64.6%"></span><span class="barval">1414.0</span></div><span class="muted">511 visits</span></td></tr>
+<tr><th scope="row">stromnetz</th><td><div class="barwrap"><span class="barfill" style="width:63.8%"></span><span class="barval">1398.0</span></div><span class="muted">480 visits</span></td></tr>
+<tr><th scope="row">vornamen</th><td><div class="barwrap"><span class="barfill" style="width:61.1%"></span><span class="barval">1337.0</span></div><span class="muted">684 visits</span></td></tr>
+<tr><th scope="row">gender%20datenreport</th><td><div class="barwrap"><span class="barfill" style="width:60.8%"></span><span class="barval">1332.0</span></div><span class="muted">745 visits</span></td></tr>
+<tr><th scope="row">Friedrichshain-Kreuzberg</th><td><div class="barwrap"><span class="barfill" style="width:59.6%"></span><span class="barval">1306.0</span></div><span class="muted">646 visits</span></td></tr>
+<tr><th scope="row">lor</th><td><div class="barwrap"><span class="barfill" style="width:56.0%"></span><span class="barval">1227.0</span></div><span class="muted">427 visits</span></td></tr>
+<tr><th scope="row">luftbilder</th><td><div class="barwrap"><span class="barfill" style="width:55.8%"></span><span class="barval">1223.0</span></div><span class="muted">311 visits</span></td></tr>
+</tbody></table>
+
+  <h2>Data-quality feedback for the data providers</h2>
+  <div class="box">
+    <h3>Radzähldaten in Berlin (SenMVKU)</h3>
+    <ul>
+      <li>Use one unambiguous missing marker (empty cell / <code>NA</code>) and add explicit quality-flag columns:
+      measured / reconstructed / invalid / no-data. Do not overload 0 for "no or implausible data".</li>
+      <li>Fix <code>Jahresdatei 2012</code>: it currently includes all of 2013 (duplicated in
+      <code>Jahresdatei 2013</code>).</li>
+      <li>Separate header metadata: one column per station code, commissioning date in a station metadata file;
+      remove line breaks in headers.</li>
+      <li>Provide a stable tidy CSV (one row per timestamp × station, ISO 8601, long format) with a data dictionary,
+      and document whether reconstructed values are included.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>Suchbegriffe daten.berlin.de (BerlinOnline / Senatskanzlei)</h3>
+    <ul>
+      <li>Decode percent-encoded terms and trim/case-fold them; document the normalisation.</li>
+      <li>Flag or remove placeholder/bot terms such as <code>0000000000</code> and document the cutoff for low-volume terms.</li>
+      <li>Publish a schema version and state the monthly cutoff (latest month 2026-11; snapshot 2026-12-29).</li>
+      <li>Consider a long CSV export in addition to the nested JSON (month, term, impressions, visits, page_duration_avg, exit_rate).</li>
+    </ul>
+  </div>
+
+  <h2>Methodology, reproduction &amp; transparency</h2>
+  <ul>
+    <li><strong>Datasets:</strong> Radzähldaten in Berlin (dl-de-zero-2.0, attribution „Radzähldaten in Berlin“) and
+    Suchbegriffe daten.berlin.de (CC BY 3.0 DE, attribution „Suchbegriffe daten.berlin.de“, BerlinOnline).</li>
+    <li><strong>Tool:</strong> DataLint 0.3.0 (open source, MIT) — <code>validate</code>, <code>profile --learn</code>,
+    <code>profile --profile</code>; Python 3.14, pandas, openpyxl; all steps scripted in <code>audit.py</code>.</li>
+    <li><strong>Checksums:</strong> Radzähldaten SHA-256 <code>2c6e86af0f2d3b2d899ff4b03793a8a02ead03bc6fefd34232f00da8f59d89b5</code>; Suchbegriffe SHA-256
+    <code>53cc406325374723f13bc6b1d7a37322d147d2ac3945b63adf1f8bb3fbf76387</code> (retrieved 2026-12-30; exact values in <code>artifacts/sources.json</code>).</li>
+    <li><strong>AI disclosure (Ziffer 6):</strong> generative AI (OpenCode coding agent) was used for code scaffolding,
+    analysis scripting and drafting text; all numbers are produced by the reproducible script and checked against the data.</li>
+    <li><strong>License:</strong> content CC BY 4.0; code MIT. Source:
+    <a href="https://github.com/LambdaSection/Datalint/tree/main/challenges/berlin-open-data">github.com/LambdaSection/Datalint/challenges/berlin-open-data</a>.</li>
+  </ul>
+</main>
+<footer>
+  <div class="wrap">DataLint Open Data Audit Berlin · generated 2026-12-30 02:12 UTC ·
+  DataLint 0.3.0 · no raw data is redistributed in this page; aggregate findings only.</div>
+</footer>
+</body>
+</html>

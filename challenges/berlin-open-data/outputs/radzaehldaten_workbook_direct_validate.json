@@ -1,0 +1,75 @@
+{
+  "summary": {
+    "total": 5,
+    "passed": 3,
+    "warnings": 0,
+    "failed": 2
+  },
+  "passed": false,
+  "results": [
+    {
+      "name": "missing_values",
+      "status": "failed",
+      "passed": false,
+      "message": "Found 2 columns with >5% missing",
+      "issues": [
+        "Column 'Unnamed: 0' has 100.0% missing values",
+        "Column 'Unnamed: 1' has 35.0% missing values"
+      ],
+      "recommendations": [
+        "Consider imputation or removal for 'Unnamed: 0'",
+        "Consider imputation or removal for 'Unnamed: 1'"
+      ],
+      "details": {
+        "missing_ratios": {
+          "Unnamed: 0": 1.0,
+          "Unnamed: 1": 0.35
+        }
+      }
+    },
+    {
+      "name": "data_types",
+      "status": "passed",
+      "passed": true,
+      "message": "All columns have consistent data types",
+      "issues": [],
+      "recommendations": [],
+      "details": {}
+    },
+    {
+      "name": "outliers",
+      "status": "passed",
+      "passed": true,
+      "message": "Outlier levels are within acceptable range",
+      "issues": [],
+      "recommendations": [],
+      "details": {}
+    },
+    {
+      "name": "correlations",
+      "status": "passed",
+      "passed": true,
+      "message": "Not enough numeric columns for correlation analysis",
+      "issues": [],
+      "recommendations": [],
+      "details": {}
+    },
+    {
+      "name": "constant_columns",
+      "status": "failed",
+      "passed": false,
+      "message": "Found 1 constant columns",
+      "issues": [
+        "Column 'Unnamed: 0' has constant value"
+      ],
+      "recommendations": [
+        "Remove 'Unnamed: 0' as it provides no predictive information"
+      ],
+      "details": {
+        "constant_columns": [
+          "Unnamed: 0"
+        ]
+      }
+    }
+  ]
+}

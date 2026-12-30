@@ -1,0 +1,758 @@
+{
+  "source_file": "radzahldaten_stundenwerte.xlsx",
+  "sha256": "2c6e86af0f2d3b2d899ff4b03793a8a02ead03bc6fefd34232f00da8f59d89b5",
+  "bytes": 17842671,
+  "sheets": [
+    {
+      "year": 2012,
+      "rows": 17544,
+      "expected_hours": 8784,
+      "missing_hours": 0,
+      "stations": 26,
+      "columns_total": 27,
+      "blank_columns": 0,
+      "cells": 456144,
+      "missing_cells": 440042,
+      "missing_pct": 96.47,
+      "none_markers": 438585,
+      "empty_string_markers": 1457,
+      "zero_values": 162,
+      "zero_pct": 0.04,
+      "max_value": 390,
+      "header_has_newline": false,
+      "duplicate_station_codes": [],
+      "first_ts": "2012-01-01T00:00:00",
+      "last_ts": "2013-12-31T23:00:00",
+      "extra_year_rows": 8760
+    },
+    {
+      "year": 2013,
+      "rows": 8760,
+      "expected_hours": 8760,
+      "missing_hours": 0,
+      "stations": 26,
+      "columns_total": 27,
+      "blank_columns": 0,
+      "cells": 227760,
+      "missing_cells": 219000,
+      "missing_pct": 96.15,
+      "none_markers": 219000,
+      "empty_string_markers": 0,
+      "zero_values": 105,
+      "zero_pct": 0.05,
+      "max_value": 390,
+      "header_has_newline": false,
+      "duplicate_station_codes": [],
+      "first_ts": "2013-01-01T00:00:00",
+      "last_ts": "2013-12-31T23:00:00",
+      "extra_year_rows": 0
+    },
+    {
+      "year": 2014,
+      "rows": 8760,
+      "expected_hours": 8760,
+      "missing_hours": 0,
+      "stations": 26,
+      "columns_total": 27,
+      "blank_columns": 0,
+      "cells": 227760,
+      "missing_cells": 219000,
+      "missing_pct": 96.15,
+      "none_markers": 0,
+      "empty_string_markers": 219000,
+      "zero_values": 109,
+      "zero_pct": 0.05,
+      "max_value": 708,
+      "header_has_newline": false,
+      "duplicate_station_codes": [],
+      "first_ts": "2014-01-01T00:00:00",
+      "last_ts": "2014-12-31T23:00:00",
+      "extra_year_rows": 0
+    },
+    {
+      "year": 2015,
+      "rows": 8760,
+      "expected_hours": 8760,
+      "missing_hours": 0,
+      "stations": 26,
+      "columns_total": 27,
+      "blank_columns": 0,
+      "cells": 227760,
+      "missing_cells": 144159,
+      "missing_pct": 63.29,
+      "none_markers": 0,
+      "empty_string_markers": 144159,
+      "zero_values": 989,
+      "zero_pct": 0.43,
+      "max_value": 854,
+      "header_has_newline": false,
+      "duplicate_station_codes": [],
+      "first_ts": "2015-01-01T00:00:00",
+      "last_ts": "2015-12-31T23:00:00",
+      "extra_year_rows": 0
+    },
+    {
+      "year": 2016,
+      "rows": 8784,
+      "expected_hours": 8784,
+      "missing_hours": 0,
+      "stations": 26,
+      "columns_total": 27,
+      "blank_columns": 0,
+      "cells": 228384,
+      "missing_cells": 37096,
+      "missing_pct": 16.24,
+      "none_markers": 0,
+      "empty_string_markers": 37096,
+      "zero_values": 3782,
+      "zero_pct": 1.66,
+      "max_value": 1435,
+      "header_has_newline": false,
+      "duplicate_station_codes": [],
+      "first_ts": "2016-01-01T00:00:00",
+      "last_ts": "2016-12-31T23:00:00",
+      "extra_year_rows": 0
+    },
+    {
+      "year": 2017,
+      "rows": 8760,
+      "expected_hours": 8760,
+      "missing_hours": 0,
+      "stations": 26,
+      "columns_total": 27,
+      "blank_columns": 0,
+      "cells": 227760,
+      "missing_cells": 721,
+      "missing_pct": 0.32,
+      "none_markers": 0,
+      "empty_string_markers": 721,
+      "zero_values": 5633,
+      "zero_pct": 2.47,
+      "max_value": 1422,
+      "header_has_newline": false,
+      "duplicate_station_codes": [],
+      "first_ts": "2017-01-01T00:00:00",
+      "last_ts": "2017-12-31T23:00:00",
+      "extra_year_rows": 0
+    },
+    {
+      "year": 2018,
+      "rows": 8760,
+      "expected_hours": 8760,
+      "missing_hours": 0,
+      "stations": 26,
+      "columns_total": 27,
+      "blank_columns": 0,
+      "cells": 227760,
+      "missing_cells": 22,
+      "missing_pct": 0.01,
+      "none_markers": 0,
+      "empty_string_markers": 22,
+      "zero_values": 7015,
+      "zero_pct": 3.08,
+      "max_value": 1421,
+      "header_has_newline": false,
+      "duplicate_station_codes": [],
+      "first_ts": "2018-01-01T00:00:00",
+      "last_ts": "2018-12-31T23:00:00",
+      "extra_year_rows": 0
+    },
+    {
+      "year": 2019,
+      "rows": 8759,
+      "expected_hours": 8760,
+      "missing_hours": 1,
+      "stations": 26,
+      "columns_total": 27,
+      "blank_columns": 0,
+      "cells": 227734,
+      "missing_cells": 32,
+      "missing_pct": 0.01,
+      "none_markers": 4,
+      "empty_string_markers": 28,
+      "zero_values": 23829,
+      "zero_pct": 10.46,
+      "max_value": 1341,
+      "header_has_newline": false,
+      "duplicate_station_codes": [],
+      "first_ts": "2019-01-01T00:00:00",
+      "last_ts": "2019-12-31T23:00:00",
+      "extra_year_rows": 0
+    },
+    {
+      "year": 2020,
+      "rows": 8784,
+      "expected_hours": 8784,
+      "missing_hours": 0,
+      "stations": 26,
+      "columns_total": 27,
+      "blank_columns": 0,
+      "cells": 228384,
+      "missing_cells": 1969,
+      "missing_pct": 0.86,
+      "none_markers": 1969,
+      "empty_string_markers": 0,
+      "zero_values": 20773,
+      "zero_pct": 9.1,
+      "max_value": 2167,
+      "header_has_newline": false,
+      "duplicate_station_codes": [],
+      "first_ts": "2020-01-01T00:00:00",
+      "last_ts": "2020-12-31T23:00:00",
+      "extra_year_rows": 0
+    },
+    {
+      "year": 2021,
+      "rows": 8760,
+      "expected_hours": 8760,
+      "missing_hours": 0,
+      "stations": 29,
+      "columns_total": 32,
+      "blank_columns": 2,
+      "cells": 254040,
+      "missing_cells": 35871,
+      "missing_pct": 14.12,
+      "none_markers": 35871,
+      "empty_string_markers": 0,
+      "zero_values": 8002,
+      "zero_pct": 3.15,
+      "max_value": 952,
+      "header_has_newline": false,
+      "duplicate_station_codes": [],
+      "first_ts": "2021-01-01T00:00:00",
+      "last_ts": "2021-12-31T23:00:00",
+      "extra_year_rows": 0
+    },
+    {
+      "year": 2022,
+      "rows": 8760,
+      "expected_hours": 8760,
+      "missing_hours": 0,
+      "stations": 30,
+      "columns_total": 31,
+      "blank_columns": 0,
+      "cells": 262800,
+      "missing_cells": 41618,
+      "missing_pct": 15.84,
+      "none_markers": 41618,
+      "empty_string_markers": 0,
+      "zero_values": 10162,
+      "zero_pct": 3.87,
+      "max_value": 2023,
+      "header_has_newline": true,
+      "duplicate_station_codes": [],
+      "first_ts": "2022-01-01T00:00:00",
+      "last_ts": "2022-12-31T23:00:00",
+      "extra_year_rows": 0
+    },
+    {
+      "year": 2023,
+      "rows": 8760,
+      "expected_hours": 8760,
+      "missing_hours": 0,
+      "stations": 33,
+      "columns_total": 38,
+      "blank_columns": 4,
+      "cells": 289080,
+      "missing_cells": 22609,
+      "missing_pct": 7.82,
+      "none_markers": 22609,
+      "empty_string_markers": 0,
+      "zero_values": 6631,
+      "zero_pct": 2.29,
+      "max_value": 1137,
+      "header_has_newline": true,
+      "duplicate_station_codes": [],
+      "first_ts": "2023-01-01T00:00:00",
+      "last_ts": "2023-12-31T23:00:00",
+      "extra_year_rows": 0
+    },
+    {
+      "year": 2024,
+      "rows": 8784,
+      "expected_hours": 8784,
+      "missing_hours": 0,
+      "stations": 35,
+      "columns_total": 36,
+      "blank_columns": 0,
+      "cells": 307440,
+      "missing_cells": 5882,
+      "missing_pct": 1.91,
+      "none_markers": 5882,
+      "empty_string_markers": 0,
+      "zero_values": 9137,
+      "zero_pct": 2.97,
+      "max_value": 3155,
+      "header_has_newline": true,
+      "duplicate_station_codes": [],
+      "first_ts": "2024-01-01T00:00:00",
+      "last_ts": "2024-12-31T23:00:00",
+      "extra_year_rows": 0
+    },
+    {
+      "year": 2025,
+      "rows": 8760,
+      "expected_hours": 8760,
+      "missing_hours": 0,
+      "stations": 35,
+      "columns_total": 36,
+      "blank_columns": 0,
+      "cells": 306600,
+      "missing_cells": 4426,
+      "missing_pct": 1.44,
+      "none_markers": 35,
+      "empty_string_markers": 4391,
+      "zero_values": 13492,
+      "zero_pct": 4.4,
+      "max_value": 1124,
+      "header_has_newline": true,
+      "duplicate_station_codes": [],
+      "first_ts": "2025-01-01T00:00:00",
+      "last_ts": "2025-12-31T23:00:00",
+      "extra_year_rows": 0
+    }
+  ],
+  "unique_stations_total": 39,
+  "schema_events": [
+    {
+      "year": 2013,
+      "from_year": 2012,
+      "stations": 26,
+      "added": [],
+      "removed": []
+    },
+    {
+      "year": 2014,
+      "from_year": 2013,
+      "stations": 26,
+      "added": [],
+      "removed": []
+    },
+    {
+      "year": 2015,
+      "from_year": 2014,
+      "stations": 26,
+      "added": [],
+      "removed": []
+    },
+    {
+      "year": 2016,
+      "from_year": 2015,
+      "stations": 26,
+      "added": [],
+      "removed": []
+    },
+    {
+      "year": 2017,
+      "from_year": 2016,
+      "stations": 26,
+      "added": [],
+      "removed": []
+    },
+    {
+      "year": 2018,
+      "from_year": 2017,
+      "stations": 26,
+      "added": [],
+      "removed": []
+    },
+    {
+      "year": 2019,
+      "from_year": 2018,
+      "stations": 26,
+      "added": [],
+      "removed": []
+    },
+    {
+      "year": 2020,
+      "from_year": 2019,
+      "stations": 26,
+      "added": [],
+      "removed": []
+    },
+    {
+      "year": 2021,
+      "from_year": 2020,
+      "stations": 29,
+      "added": [
+        "02-MI-AL-W",
+        "14-CW-JU-O",
+        "14-CW-JU-W"
+      ],
+      "removed": []
+    },
+    {
+      "year": 2022,
+      "from_year": 2021,
+      "stations": 30,
+      "added": [
+        "02-PA-SE-N"
+      ],
+      "removed": []
+    },
+    {
+      "year": 2023,
+      "from_year": 2022,
+      "stations": 33,
+      "added": [
+        "01-MI-AL-W",
+        "03-SP-NO-O",
+        "03-SP-NO-W",
+        "04-MI-NO",
+        "11-PA-SE-N"
+      ],
+      "removed": [
+        "02-MI-AL-W",
+        "02-PA-SE-N"
+      ]
+    },
+    {
+      "year": 2024,
+      "from_year": 2023,
+      "stations": 35,
+      "added": [
+        "07-FK-ST",
+        "09-PA-SA-S",
+        "16-SP-NO-O",
+        "16-SP-NO-W"
+      ],
+      "removed": [
+        "03-SP-NO-O",
+        "03-SP-NO-W"
+      ]
+    },
+    {
+      "year": 2025,
+      "from_year": 2024,
+      "stations": 35,
+      "added": [],
+      "removed": []
+    }
+  ],
+  "duplicate_2013": {
+    "rows_2013_in_2012": 8760,
+    "nonempty_cells": 8760,
+    "identical_cells": 8760,
+    "different_cells": 0,
+    "same_column_order": true
+  },
+  "stations_2025": [
+    {
+      "station": "19-TS-MON",
+      "missing_pct": 25.43,
+      "zero_pct": 5.24,
+      "mean": 133.99,
+      "max": 635
+    },
+    {
+      "station": "04-MI-NO",
+      "missing_pct": 22.57,
+      "zero_pct": 42.79,
+      "mean": 19.38,
+      "max": 231
+    },
+    {
+      "station": "06-FK-FRA-W",
+      "missing_pct": 1.88,
+      "zero_pct": 0.37,
+      "mean": 93.72,
+      "max": 486
+    },
+    {
+      "station": "05-FK-OBB-O",
+      "missing_pct": 0.29,
+      "zero_pct": 0.0,
+      "mean": 239.01,
+      "max": 992
+    },
+    {
+      "station": "01-MI-AL-W",
+      "missing_pct": 0.01,
+      "zero_pct": 0.32,
+      "mean": 126.98,
+      "max": 1124
+    },
+    {
+      "station": "02-MI-JAN-N",
+      "missing_pct": 0.01,
+      "zero_pct": 0.06,
+      "mean": 144.0,
+      "max": 718
+    },
+    {
+      "station": "02-MI-JAN-S",
+      "missing_pct": 0.01,
+      "zero_pct": 0.1,
+      "mean": 138.9,
+      "max": 826
+    },
+    {
+      "station": "03-MI-SAN-O",
+      "missing_pct": 0.01,
+      "zero_pct": 0.84,
+      "mean": 89.79,
+      "max": 454
+    },
+    {
+      "station": "03-MI-SAN-W",
+      "missing_pct": 0.01,
+      "zero_pct": 0.47,
+      "mean": 92.89,
+      "max": 538
+    },
+    {
+      "station": "05-FK-OBB-W",
+      "missing_pct": 0.01,
+      "zero_pct": 0.01,
+      "mean": 222.79,
+      "max": 999
+    }
+  ],
+  "all_station_stats_2025": [
+    {
+      "station": "01-MI-AL-W",
+      "missing_pct": 0.01,
+      "zero_pct": 0.32,
+      "mean": 126.98,
+      "max": 1124
+    },
+    {
+      "station": "02-MI-JAN-N",
+      "missing_pct": 0.01,
+      "zero_pct": 0.06,
+      "mean": 144.0,
+      "max": 718
+    },
+    {
+      "station": "02-MI-JAN-S",
+      "missing_pct": 0.01,
+      "zero_pct": 0.1,
+      "mean": 138.9,
+      "max": 826
+    },
+    {
+      "station": "03-MI-SAN-O",
+      "missing_pct": 0.01,
+      "zero_pct": 0.84,
+      "mean": 89.79,
+      "max": 454
+    },
+    {
+      "station": "03-MI-SAN-W",
+      "missing_pct": 0.01,
+      "zero_pct": 0.47,
+      "mean": 92.89,
+      "max": 538
+    },
+    {
+      "station": "04-MI-NO",
+      "missing_pct": 22.57,
+      "zero_pct": 42.79,
+      "mean": 19.38,
+      "max": 231
+    },
+    {
+      "station": "05-FK-OBB-O",
+      "missing_pct": 0.29,
+      "zero_pct": 0.0,
+      "mean": 239.01,
+      "max": 992
+    },
+    {
+      "station": "05-FK-OBB-W",
+      "missing_pct": 0.01,
+      "zero_pct": 0.01,
+      "mean": 222.79,
+      "max": 999
+    },
+    {
+      "station": "06-FK-FRA-O",
+      "missing_pct": 0.01,
+      "zero_pct": 0.25,
+      "mean": 93.1,
+      "max": 470
+    },
+    {
+      "station": "06-FK-FRA-W",
+      "missing_pct": 1.88,
+      "zero_pct": 0.37,
+      "mean": 93.72,
+      "max": 486
+    },
+    {
+      "station": "07-FK-ST",
+      "missing_pct": 0.01,
+      "zero_pct": 0.32,
+      "mean": 134.0,
+      "max": 886
+    },
+    {
+      "station": "09-PA-SA-S",
+      "missing_pct": 0.01,
+      "zero_pct": 0.35,
+      "mean": 150.91,
+      "max": 900
+    },
+    {
+      "station": "10-PA-BER-N",
+      "missing_pct": 0.01,
+      "zero_pct": 0.58,
+      "mean": 126.48,
+      "max": 585
+    },
+    {
+      "station": "10-PA-BER-S",
+      "missing_pct": 0.01,
+      "zero_pct": 1.19,
+      "mean": 118.39,
+      "max": 724
+    },
+    {
+      "station": "11-PA-SE-N",
+      "missing_pct": 0.01,
+      "zero_pct": 1.79,
+      "mean": 125.27,
+      "max": 778
+    },
+    {
+      "station": "12-PA-SCH",
+      "missing_pct": 0.01,
+      "zero_pct": 23.7,
+      "mean": 70.54,
+      "max": 531
+    },
+    {
+      "station": "13-CW-PRI",
+      "missing_pct": 0.01,
+      "zero_pct": 6.02,
+      "mean": 74.45,
+      "max": 495
+    },
+    {
+      "station": "14-CW-JU-O",
+      "missing_pct": 0.01,
+      "zero_pct": 2.52,
+      "mean": 83.17,
+      "max": 643
+    },
+    {
+      "station": "14-CW-JU-W",
+      "missing_pct": 0.01,
+      "zero_pct": 1.26,
+      "mean": 83.06,
+      "max": 524
+    },
+    {
+      "station": "15-SP-KLO-N",
+      "missing_pct": 0.01,
+      "zero_pct": 4.52,
+      "mean": 27.68,
+      "max": 140
+    },
+    {
+      "station": "15-SP-KLO-S",
+      "missing_pct": 0.01,
+      "zero_pct": 1.94,
+      "mean": 33.84,
+      "max": 170
+    },
+    {
+      "station": "16-SP-NO-O",
+      "missing_pct": 0.01,
+      "zero_pct": 7.09,
+      "mean": 20.21,
+      "max": 135
+    },
+    {
+      "station": "16-SP-NO-W",
+      "missing_pct": 0.01,
+      "zero_pct": 8.34,
+      "mean": 19.29,
+      "max": 158
+    },
+    {
+      "station": "17-SZ-BRE-O",
+      "missing_pct": 0.01,
+      "zero_pct": 11.84,
+      "mean": 40.98,
+      "max": 250
+    },
+    {
+      "station": "17-SZ-BRE-W",
+      "missing_pct": 0.01,
+      "zero_pct": 8.39,
+      "mean": 43.56,
+      "max": 242
+    },
+    {
+      "station": "18-TS-YOR-O",
+      "missing_pct": 0.01,
+      "zero_pct": 0.51,
+      "mean": 116.1,
+      "max": 612
+    },
+    {
+      "station": "18-TS-YOR-W",
+      "missing_pct": 0.01,
+      "zero_pct": 0.5,
+      "mean": 111.95,
+      "max": 634
+    },
+    {
+      "station": "19-TS-MON",
+      "missing_pct": 25.43,
+      "zero_pct": 5.24,
+      "mean": 133.99,
+      "max": 635
+    },
+    {
+      "station": "20-TS-MAR-N",
+      "missing_pct": 0.01,
+      "zero_pct": 3.22,
+      "mean": 33.36,
+      "max": 188
+    },
+    {
+      "station": "20-TS-MAR-S",
+      "missing_pct": 0.01,
+      "zero_pct": 1.86,
+      "mean": 31.93,
+      "max": 342
+    },
+    {
+      "station": "21-NK-MAY",
+      "missing_pct": 0.01,
+      "zero_pct": 0.39,
+      "mean": 187.23,
+      "max": 773
+    },
+    {
+      "station": "23-TK-KAI",
+      "missing_pct": 0.01,
+      "zero_pct": 1.86,
+      "mean": 64.4,
+      "max": 346
+    },
+    {
+      "station": "24-MH-ALB",
+      "missing_pct": 0.01,
+      "zero_pct": 13.36,
+      "mean": 20.06,
+      "max": 140
+    },
+    {
+      "station": "26-LI-PUP",
+      "missing_pct": 0.01,
+      "zero_pct": 1.75,
+      "mean": 104.06,
+      "max": 499
+    },
+    {
+      "station": "27-RE-MAR",
+      "missing_pct": 0.01,
+      "zero_pct": 0.27,
+      "mean": 60.03,
+      "max": 274
+    }
+  ]
+}

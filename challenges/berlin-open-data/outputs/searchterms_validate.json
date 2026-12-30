@@ -1,0 +1,109 @@
+{
+  "summary": {
+    "total": 5,
+    "passed": 3,
+    "warnings": 2,
+    "failed": 0
+  },
+  "passed": true,
+  "results": [
+    {
+      "name": "missing_values",
+      "status": "passed",
+      "passed": true,
+      "message": "No excessive missing values found",
+      "issues": [],
+      "recommendations": [],
+      "details": {}
+    },
+    {
+      "name": "data_types",
+      "status": "passed",
+      "passed": true,
+      "message": "All columns have consistent data types",
+      "issues": [],
+      "recommendations": [],
+      "details": {}
+    },
+    {
+      "name": "outliers",
+      "status": "warning",
+      "passed": false,
+      "message": "Found 4 columns with excessive outliers",
+      "issues": [
+        "Column 'impressions' has 15.0% outliers",
+        "Column 'visits' has 18.0% outliers",
+        "Column 'page_duration_avg' has 6.3% outliers",
+        "Column 'exit_rate' has 17.5% outliers"
+      ],
+      "recommendations": [
+        "Consider winsorization or investigation for 'impressions'",
+        "Consider winsorization or investigation for 'visits'",
+        "Consider winsorization or investigation for 'page_duration_avg'",
+        "Consider winsorization or investigation for 'exit_rate'"
+      ],
+      "details": {
+        "outlier_info": {
+          "impressions": {
+            "ratio": 0.15044914803968812,
+            "bounds": [
+              -0.5,
+              3.5
+            ]
+          },
+          "visits": {
+            "ratio": 0.1801534640619787,
+            "bounds": [
+              1.0,
+              1.0
+            ]
+          },
+          "page_duration_avg": {
+            "ratio": 0.06299193139835169,
+            "bounds": [
+              -21.0,
+              51.0
+            ]
+          },
+          "exit_rate": {
+            "ratio": 0.17455610334729585,
+            "bounds": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "correlations",
+      "status": "warning",
+      "passed": false,
+      "message": "Found 1 highly correlated pairs",
+      "issues": [
+        "'impressions' and 'visits' correlation: 0.996"
+      ],
+      "recommendations": [
+        "Consider removing redundant features or using PCA"
+      ],
+      "details": {
+        "correlated_pairs": [
+          [
+            "impressions",
+            "visits",
+            0.9962531949807523
+          ]
+        ]
+      }
+    },
+    {
+      "name": "constant_columns",
+      "status": "passed",
+      "passed": true,
+      "message": "No constant columns found",
+      "issues": [],
+      "recommendations": [],
+      "details": {}
+    }
+  ]
+}

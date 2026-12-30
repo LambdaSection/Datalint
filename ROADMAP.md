@@ -14,7 +14,7 @@
 |-------|--------|-------|
 | Phase 1: Core Validation Engine | DONE | 5 validators + CLI + text/JSON/HTML reports |
 | Phase 2: Learning System | DONE | `profile --learn` / `--profile` with drift detection |
-| Phase 3: Validation | DONE (adapted) | Mom Test waived by founder on 2026-12-30; replaced by real-world dogfooding on the Titanic dataset: **7/7 injected bugs detected, 0 false positives** — see `docs/DOGFOOD_REPORT.md` |
+| Phase 3: Validation | DONE | Credibility Acceleration adopted by founder on 2026-12-30 (public reproducible proof replaces interviews): real-world dogfooding on the Titanic dataset: **7/7 injected bugs detected, 0 false positives** — see `docs/DOGFOOD_REPORT.md` |
 | Phase 4: Core Features Expansion | DONE | Strict drift gate, CI exit codes, HTML/JSON export, GitHub Actions example, **94 tests / 95% coverage** |
 | Phase 5: Distribution & Launch | IN PROGRESS | v0.2.0 GitHub tag/release via release-please; next release pending merge; PyPI publish workflow ready |
 | Phase 6: Enterprise Features | NOT STARTED | Dashboard / API / team features |
@@ -25,13 +25,13 @@
 
 ## Roadmap (Minimum 4 Months)
 
-### Phase 3: Validation (Weeks 1-4) — DONE (adapted)
+### Phase 3: Validation (Weeks 1-4) — DONE
 **Duration**: March 2026
 **Objective**: Validate the problem
 
 | Week | Milestone | Deliverables |
 |------|-----------|--------------|
-| 1 | Mom Test Interviews | WAIVED by founder decision on 2026-12-30 |
+| 1 | Credibility Acceleration plan | Adopted by founder on 2026-12-30: public reproducible proof on real challenges/benchmarks/OSS (Rule 2) — see `challenges/SOURCING.md` |
 | 2 | Technical validation | Reproducible dogfooding script on a real dataset (`examples/dogfood_real_data.py`) |
 | 3 | Evidence report | `docs/DOGFOOD_REPORT.md` — 7/7 injected bugs detected, 0 false alarms on clean holdout |
 | 4 | Product fixes from dogfooding | Adaptive outlier threshold learned from training data, strict schema/type/category/mean drift checks, CI exit codes |
@@ -131,3 +131,18 @@
 - Let release-please publish the next version, verify the PyPI workflow
 - Gather real adoption signals (downloads, GitHub issues/stars, user feedback)
 - Prepare community launch once the release is live
+
+### Challenge-driven validation track
+See [`challenges/README.md`](challenges/README.md) — prove DataLint on known complex
+data problems while building it, and turn each challenge into evidence, a product
+gap, and a public artifact.
+- L1 Titanic: DONE (7/7 injected bugs, 0 false positives)
+- L2 Berlin Open Data: audit + dashboard done (`challenges/berlin-open-data/`),
+  submission draft ready — send before 2027-01-15; gaps #14/#15 filed
+- Sourcing: [`challenges/SOURCING.md`](challenges/SOURCING.md) + live board
+  [`challenges/WATCHLIST.md`](challenges/WATCHLIST.md) — pick the top-scored
+  candidate (≥14/20, ≥7 days left), not a fixed dataset
+- L5 live competitions: Zindi, Kaggle (Playground/community), DrivenData, open-data
+  hackathons (Berlin Open Data, data-dz, Open Data for Cities)
+- L6 DataLint Challenge: own reproducible injected-bug benchmark + leaderboard
+

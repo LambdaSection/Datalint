@@ -1,0 +1,243 @@
+{
+  "datalint_version": "datalint, version 0.3.0",
+  "runs": {
+    "validate_rad_2025": {
+      "cmd": "datalint validate C:\\Users\\Utilisateur\\Documents\\Datalint\\challenges\\.cache\\berlin-open-data\\derived\\radzaehldaten_2025.csv --format json --output C:\\Users\\Utilisateur\\Documents\\Datalint\\challenges\\berlin-open-data\\outputs\\radzaehldaten_2025_validate.json",
+      "returncode": 1,
+      "stdout": ""
+    },
+    "profile_rad_2024_learn": {
+      "cmd": "datalint profile C:\\Users\\Utilisateur\\Documents\\Datalint\\challenges\\.cache\\berlin-open-data\\derived\\radzaehldaten_2024.csv --learn --output C:\\Users\\Utilisateur\\Documents\\Datalint\\challenges\\berlin-open-data\\outputs\\radzaehldaten_2024_profile.json",
+      "returncode": 0,
+      "stdout": ""
+    },
+    "profile_rad_2024_to_2025": {
+      "cmd": "datalint profile C:\\Users\\Utilisateur\\Documents\\Datalint\\challenges\\.cache\\berlin-open-data\\derived\\radzaehldaten_2025.csv --profile C:\\Users\\Utilisateur\\Documents\\Datalint\\challenges\\berlin-open-data\\outputs\\radzaehldaten_2024_profile.json --format json --output C:\\Users\\Utilisateur\\Documents\\Datalint\\challenges\\berlin-open-data\\outputs\\radzaehldaten_2024_to_2025_drift.json",
+      "returncode": 1,
+      "stdout": ""
+    },
+    "validate_workbook_direct": {
+      "cmd": "datalint validate C:\\Users\\Utilisateur\\Documents\\Datalint\\challenges\\.cache\\berlin-open-data\\radzahldaten_stundenwerte.xlsx --format json --output C:\\Users\\Utilisateur\\Documents\\Datalint\\challenges\\berlin-open-data\\outputs\\radzaehldaten_workbook_direct_validate.json",
+      "returncode": 1,
+      "stdout": ""
+    },
+    "validate_searchterms": {
+      "cmd": "datalint validate C:\\Users\\Utilisateur\\Documents\\Datalint\\challenges\\.cache\\berlin-open-data\\derived\\searchterms_long.csv --format json --output C:\\Users\\Utilisateur\\Documents\\Datalint\\challenges\\berlin-open-data\\outputs\\searchterms_validate.json",
+      "returncode": 0,
+      "stdout": ""
+    }
+  },
+  "validate_rad_2025": {
+    "file": "radzaehldaten_2025_validate.json",
+    "summary": {
+      "total": 5,
+      "passed": 2,
+      "warnings": 2,
+      "failed": 1
+    },
+    "passed": false,
+    "results": [
+      {
+        "name": "missing_values",
+        "status": "failed",
+        "message": "Found 2 columns with >5% missing",
+        "issues": [
+          "Column '04-MI-NO' has 22.6% missing values",
+          "Column '19-TS-MON' has 25.4% missing values"
+        ],
+        "recommendations": [
+          "Consider imputation or removal for '04-MI-NO'",
+          "Consider imputation or removal for '19-TS-MON'"
+        ]
+      },
+      {
+        "name": "data_types",
+        "status": "passed",
+        "message": "All columns have consistent data types",
+        "issues": [],
+        "recommendations": []
+      },
+      {
+        "name": "outliers",
+        "status": "warning",
+        "message": "Found 1 columns with excessive outliers",
+        "issues": [
+          "Column '04-MI-NO' has 13.6% outliers"
+        ],
+        "recommendations": [
+          "Consider winsorization or investigation for '04-MI-NO'"
+        ]
+      },
+      {
+        "name": "correlations",
+        "status": "warning",
+        "message": "Found 21 highly correlated pairs",
+        "issues": [
+          "'02-MI-JAN-N' and '03-MI-SAN-O' correlation: 0.972",
+          "'02-MI-JAN-N' and '05-FK-OBB-O' correlation: 0.954",
+          "'02-MI-JAN-N' and '18-TS-YOR-O' correlation: 0.955",
+          "'02-MI-JAN-N' and '21-NK-MAY' correlation: 0.957",
+          "'02-MI-JAN-S' and '03-MI-SAN-W' correlation: 0.955",
+          "'02-MI-JAN-S' and '09-PA-SA-S' correlation: 0.951",
+          "'02-MI-JAN-S' and '13-CW-PRI' correlation: 0.958",
+          "'03-MI-SAN-O' and '21-NK-MAY' correlation: 0.951",
+          "'03-MI-SAN-W' and '09-PA-SA-S' correlation: 0.955",
+          "'03-MI-SAN-W' and '13-CW-PRI' correlation: 0.963",
+          "'03-MI-SAN-W' and '14-CW-JU-O' correlation: 0.963",
+          "'05-FK-OBB-O' and '05-FK-OBB-W' correlation: 0.967",
+          "'05-FK-OBB-O' and '18-TS-YOR-O' correlation: 0.959",
+          "'05-FK-OBB-O' and '21-NK-MAY' correlation: 0.957",
+          "'05-FK-OBB-W' and '21-NK-MAY' correlation: 0.965",
+          "'06-FK-FRA-O' and '07-FK-ST' correlation: 0.954",
+          "'06-FK-FRA-O' and '18-TS-YOR-O' correlation: 0.956",
+          "'06-FK-FRA-W' and '10-PA-BER-S' correlation: 0.954",
+          "'07-FK-ST' and '11-PA-SE-N' correlation: 0.972",
+          "'13-CW-PRI' and '14-CW-JU-O' correlation: 0.967",
+          "'17-SZ-BRE-O' and '26-LI-PUP' correlation: 0.951"
+        ],
+        "recommendations": [
+          "Consider removing redundant features or using PCA"
+        ]
+      },
+      {
+        "name": "constant_columns",
+        "status": "passed",
+        "message": "No constant columns found",
+        "issues": [],
+        "recommendations": []
+      }
+    ]
+  },
+  "drift_2024_2025": {
+    "file": "radzaehldaten_2024_to_2025_drift.json",
+    "overall_score": 0.9295774647887324,
+    "passed": false,
+    "failing_columns": {
+      "02-MI-JAN-S": {
+        "issues": [
+          "Column '02-MI-JAN-S': mean shifted significantly from training data (expected ~77.19)",
+          "Column '02-MI-JAN-S': high outlier ratio: 14.0%"
+        ],
+        "checks_run": 4,
+        "checks_passed": 2
+      },
+      "04-MI-NO": {
+        "issues": [
+          "Column '04-MI-NO': missing ratio increased from 0.0% to 22.6%",
+          "Column '04-MI-NO': mean shifted significantly from training data (expected ~51.67)"
+        ],
+        "checks_run": 4,
+        "checks_passed": 2
+      },
+      "10-PA-BER-S": {
+        "issues": [
+          "Column '10-PA-BER-S': values fall outside the learned range [0.0, 580.0]"
+        ],
+        "checks_run": 4,
+        "checks_passed": 3
+      },
+      "15-SP-KLO-S": {
+        "issues": [
+          "Column '15-SP-KLO-S': values fall outside the learned range [0.0, 113.0]",
+          "Column '15-SP-KLO-S': high outlier ratio: 3.2%"
+        ],
+        "checks_run": 4,
+        "checks_passed": 2
+      },
+      "16-SP-NO-W": {
+        "issues": [
+          "Column '16-SP-NO-W': values fall outside the learned range [0.0, 114.0]"
+        ],
+        "checks_run": 4,
+        "checks_passed": 3
+      },
+      "18-TS-YOR-W": {
+        "issues": [
+          "Column '18-TS-YOR-W': values fall outside the learned range [0.0, 501.0]"
+        ],
+        "checks_run": 4,
+        "checks_passed": 3
+      },
+      "19-TS-MON": {
+        "issues": [
+          "Column '19-TS-MON': missing ratio increased from 0.0% to 25.4%"
+        ],
+        "checks_run": 4,
+        "checks_passed": 3
+      }
+    },
+    "failing_count": 7,
+    "columns_total": 36
+  },
+  "validate_searchterms": {
+    "file": "searchterms_validate.json",
+    "summary": {
+      "total": 5,
+      "passed": 3,
+      "warnings": 2,
+      "failed": 0
+    },
+    "passed": true,
+    "results": [
+      {
+        "name": "missing_values",
+        "status": "passed",
+        "message": "No excessive missing values found",
+        "issues": [],
+        "recommendations": []
+      },
+      {
+        "name": "data_types",
+        "status": "passed",
+        "message": "All columns have consistent data types",
+        "issues": [],
+        "recommendations": []
+      },
+      {
+        "name": "outliers",
+        "status": "warning",
+        "message": "Found 4 columns with excessive outliers",
+        "issues": [
+          "Column 'impressions' has 15.0% outliers",
+          "Column 'visits' has 18.0% outliers",
+          "Column 'page_duration_avg' has 6.3% outliers",
+          "Column 'exit_rate' has 17.5% outliers"
+        ],
+        "recommendations": [
+          "Consider winsorization or investigation for 'impressions'",
+          "Consider winsorization or investigation for 'visits'",
+          "Consider winsorization or investigation for 'page_duration_avg'",
+          "Consider winsorization or investigation for 'exit_rate'"
+        ]
+      },
+      {
+        "name": "correlations",
+        "status": "warning",
+        "message": "Found 1 highly correlated pairs",
+        "issues": [
+          "'impressions' and 'visits' correlation: 0.996"
+        ],
+        "recommendations": [
+          "Consider removing redundant features or using PCA"
+        ]
+      },
+      {
+        "name": "constant_columns",
+        "status": "passed",
+        "message": "No constant columns found",
+        "issues": [],
+        "recommendations": []
+      }
+    ]
+  },
+  "direct_workbook": {
+    "rows_loaded": 40,
+    "cols_loaded": 2,
+    "summary": {
+      "total": 5,
+      "passed": 3,
+      "warnings": 0,
+      "failed": 2
+    }
+  }
+}
