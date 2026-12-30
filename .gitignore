@@ -6,3 +6,56 @@ STRATEGIES.md
 /book
 .agent
 !.agent/scripts/
+X_Marketing_plan.md
+docs/marketing/
+
+# --- python standard (manquait -> pycache/.coverage polluaient git status) ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.conda/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+# --- end python standard ---
+
+# --- IDE / OS ---
+.idea/
+.DS_Store
+Thumbs.db
+# --- end IDE / OS ---
+
+# --- private session & research notes (R76 / R101) ---
+SESSION_SUMMARY.md
+SESSION_SUMMARY.docx
+acquisition_tracker.md
+decision-memo.md
+# --- end private session & research notes ---
+
+# --- local example cache ---
+examples/.cache/
+# --- end local example cache ---
+
+# --- kuro-rules private research ---
+mom_test_results.md
+mom_test_script.md
+decision.md
+ideas.md
+architecture_notes.md
+concept/
+research/private/
+research/raw/
+research/interviews/
+research/contact-lists/
+notes-private.md
+contacts.csv
+leads.csv
+prospects.csv
+# --- end kuro-rules private research ---
