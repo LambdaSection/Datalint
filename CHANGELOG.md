@@ -1,11 +1,5 @@
 # Changelog
 
-## [Unreleased]
-
-### Documentation
-
-* update README and ROADMAP: PyPI trusted publishing live, releases automated end-to-end
-
 ## [0.3.2](https://github.com/LambdaSection/Datalint/compare/v0.3.1...v0.3.2) (2026-12-30)
 
 
@@ -25,6 +19,18 @@
 * **challenges:** L2 Berlin Open Data audit, dashboard and submission draft ([f478fe4](https://github.com/LambdaSection/Datalint/commit/f478fe4c6751dccfcfc40b702ed2359c42faf487))
 * **challenges:** refresh watchlist and score PLE (SKIP 5/20) ([51f0fd4](https://github.com/LambdaSection/Datalint/commit/51f0fd406e59009993af0cb2bfa599285d12e718))
 * **readme:** sync README, docs index and changelog with proof track ([a7c3d81](https://github.com/LambdaSection/Datalint/commit/a7c3d8173a4384c0bb333dcd32d961118970f1e8))
+
+## [Unreleased]
+
+### Bug Fixes
+
+* **ci:** use PyPI trusted publishing (OIDC) only and dispatch `publish.yml` automatically after release-please creates a release
+
+### Documentation
+
+* add challenge-driven validation proof track (`challenges/`) and documentation index (`docs/README.md`)
+* keep README aligned with released features, roadmap and proof track
+* add documentation consistency test (relative links, version coherence, Unreleased section)
 
 ## [0.3.0](https://github.com/LambdaSection/Datalint/compare/v0.2.0...v0.3.0) (2026-12-30)
 

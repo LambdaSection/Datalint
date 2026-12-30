@@ -436,7 +436,7 @@ real datasets and challenges instead of interviews.
 - [x] **Phase 2**: Learning system (profile command with `--learn` and `--profile`)
 - [x] **Phase 3**: Validation — real-world dogfooding + Credibility Acceleration strategy (see `challenges/`)
 - [x] **Phase 4**: HTML reports + JSON export + GitHub Actions example + CI-enforced test coverage
-- [ ] **Phase 5**: Distribution & launch — automated releases via release-please (see [`CHANGELOG.md`](CHANGELOG.md)), PyPI trusted publishing live (OIDC), challenge proof track; adoption signals pending
+- [ ] **Phase 5**: Distribution & launch — automated releases via release-please (see [`CHANGELOG.md`](CHANGELOG.md)), PyPI publish workflow, challenge proof track; adoption signals pending
 - [ ] **Phase 6**: Web dashboard + team collaboration + API
 
 ---
