@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.1](https://github.com/LambdaSection/Datalint/compare/v0.3.0...v0.3.1) (2026-12-30)
+
+
+### Documentation
+
+* adopt Credibility Acceleration everywhere + challenge sourcing strategy ([9b0203a](https://github.com/LambdaSection/Datalint/commit/9b0203a18a9127fceac101297e432da4bb7a0b2e))
+* adopt Credibility Acceleration everywhere and add challenge sourcing strategy ([4248105](https://github.com/LambdaSection/Datalint/commit/4248105fabe9336fb0bf461742ddac19975fdf9a))
+* **challenges:** add challenge-driven validation framework (incl. Zindi) ([fb9a641](https://github.com/LambdaSection/Datalint/commit/fb9a6411809bdd4fb4466c378804214ffb46ee6d))
+* **challenges:** L2 Berlin Open Data audit, dashboard and submission draft ([f478fe4](https://github.com/LambdaSection/Datalint/commit/f478fe4c6751dccfcfc40b702ed2359c42faf487))
+* **challenges:** refresh watchlist and score PLE (SKIP 5/20) ([51f0fd4](https://github.com/LambdaSection/Datalint/commit/51f0fd406e59009993af0cb2bfa599285d12e718))
+* **readme:** sync README, docs index and changelog with proof track ([a7c3d81](https://github.com/LambdaSection/Datalint/commit/a7c3d8173a4384c0bb333dcd32d961118970f1e8))
+
 ## [Unreleased]
 
 ### Documentation
