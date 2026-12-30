@@ -16,7 +16,7 @@
 | Phase 2: Learning System | DONE | `profile --learn` / `--profile` with drift detection |
 | Phase 3: Validation | DONE | Credibility Acceleration adopted by founder on 2026-12-30 (public reproducible proof replaces interviews): real-world dogfooding on the Titanic dataset: **7/7 injected bugs detected, 0 false positives** — see `docs/DOGFOOD_REPORT.md` |
 | Phase 4: Core Features Expansion | DONE | Strict drift gate, CI exit codes, HTML/JSON export, GitHub Actions example, **94 tests / 95% coverage** |
-| Phase 5: Distribution & Launch | IN PROGRESS | v0.2.0 GitHub tag/release via release-please; next release pending merge; PyPI publish workflow ready |
+| Phase 5: Distribution & Launch | IN PROGRESS | Automated releases via release-please + PyPI trusted publishing (OIDC) working end-to-end; adoption signals pending |
 | Phase 6: Enterprise Features | NOT STARTED | Dashboard / API / team features |
 
 **Current progress**: technically validated; market/adoption validation remains open.
@@ -68,7 +68,7 @@
 
 | Week | Activity | Deliverables | Status |
 |------|----------|--------------|--------|
-| 9 | PyPI Release | Package published on PyPI | PENDING (v0.2.0 tagged on GitHub via release-please; next release after merge) |
+| 9 | PyPI Release | Package published on PyPI | DONE — PyPI trusted publishing (OIDC) configured; release-please dispatches `publish.yml` automatically |
 | 10 | Documentation | Full API docs, README improvements | DONE (README, dogfood report, CI usage) |
 | 11 | Community | Reddit/HackerNews posts, feedback collection | NOT STARTED |
 | 12 | Launch | v1.0.0 release, release notes | NOT STARTED |
@@ -127,10 +127,9 @@
 
 ## Next Step
 **Immediate**: Phase 5 distribution
-- Merge the current branch (cleanup + drift upgrades + CI) into `main`
-- Let release-please publish the next version, verify the PyPI workflow
+- PyPI trusted publishing and automatic release dispatch are live
 - Gather real adoption signals (downloads, GitHub issues/stars, user feedback)
-- Prepare community launch once the release is live
+- Prepare community launch
 
 ### Challenge-driven validation track
 See [`challenges/README.md`](challenges/README.md) — prove DataLint on known complex
