@@ -19,7 +19,7 @@
 
 ## Overview
 
-DataLint learns from clean datasets to automatically validate new data and prevent ML training failures. It catches the data quality issues that cause **60% of ML project failures** before they break your models.
+DataLint learns from clean datasets to automatically validate new data and prevent ML training failures. It catches data quality issues — missing values, drift, outliers, type and schema changes — before they break your models.
 
 ### Key Features
 
@@ -418,13 +418,25 @@ unseen category, extreme outlier, mean shift, missing column, extra column, wron
 with **0 false alarms** on a clean held-out batch. Full methodology and limitations:
 [`docs/DOGFOOD_REPORT.md`](docs/DOGFOOD_REPORT.md).
 
+## Proof Track: Challenges (Credibility Acceleration)
+
+DataLint follows a **Credibility Acceleration** strategy: public, reproducible proof on
+real datasets and challenges instead of interviews.
+
+- Challenge framework, protocol and outputs: [`challenges/README.md`](challenges/README.md)
+- Sourcing and scoring rubric: [`challenges/SOURCING.md`](challenges/SOURCING.md)
+- Live candidate board: [`challenges/WATCHLIST.md`](challenges/WATCHLIST.md)
+- Challenge report template: [`challenges/TEMPLATE.md`](challenges/TEMPLATE.md)
+- Real-world dogfooding evidence: [`docs/DOGFOOD_REPORT.md`](docs/DOGFOOD_REPORT.md)
+- Full documentation index: [`docs/README.md`](docs/README.md)
+
 ## Roadmap
 
 - [x] **Phase 1**: Core validation engine with CLI
 - [x] **Phase 2**: Learning system (profile command with `--learn` and `--profile`)
-- [x] **Phase 3**: Validation (real-world dogfooding; Credibility Acceleration strategy adopted by founder)
-- [x] **Phase 4**: HTML reports + JSON export + GitHub Actions example + 95% test coverage
-- [ ] **Phase 5**: Distribution & launch (v0.2.0 GitHub release tagged via release-please; next release pending)
+- [x] **Phase 3**: Validation — real-world dogfooding + Credibility Acceleration strategy (see `challenges/`)
+- [x] **Phase 4**: HTML reports + JSON export + GitHub Actions example + CI-enforced test coverage
+- [ ] **Phase 5**: Distribution & launch — automated releases via release-please (see [`CHANGELOG.md`](CHANGELOG.md)), PyPI publish workflow, challenge proof track; adoption signals pending
 - [ ] **Phase 6**: Web dashboard + team collaboration + API
 
 ---
@@ -435,7 +447,7 @@ DataLint is in active development. We welcome contributions:
 
 - **Bug Reports**: Open an issue with reproduction steps
 - **Feature Requests**: Describe your use case
-- **Pull Requests**: See `CONTRIBUTING.md` for guidelines
+- **Pull Requests**: Open a PR with tests and updated documentation
 - **Feedback**: Share your experience using DataLint
 
 ---

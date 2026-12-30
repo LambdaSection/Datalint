@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Documentation
+
+* add challenge-driven validation proof track (`challenges/`) and documentation index (`docs/README.md`)
+* keep README aligned with released features, roadmap and proof track
+* add documentation consistency test (relative links, version coherence, Unreleased section)
+
 ## [0.3.0](https://github.com/LambdaSection/Datalint/compare/v0.2.0...v0.3.0) (2026-12-30)
 
 
