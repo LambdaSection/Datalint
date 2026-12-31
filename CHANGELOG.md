@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.3](https://github.com/LambdaSection/Datalint/compare/v0.3.2...v0.3.3) (2026-12-31)
+
+
+### Documentation
+
+* auto-sync README and docs ([e0b6080](https://github.com/LambdaSection/Datalint/commit/e0b6080fa1f28c2c3aa7a399aab87dac1b24a2cb))
+* auto-sync README and docs ([c0d2fc8](https://github.com/LambdaSection/Datalint/commit/c0d2fc8e6645633fcf2a47e0c6bc876a83862f7c))
+* mark PyPI trusted publishing live in README and roadmap ([e575d74](https://github.com/LambdaSection/Datalint/commit/e575d749433960100def9e7ab75ff6082a2cd21f))
+* mark PyPI trusted publishing live in README and roadmap ([f85c835](https://github.com/LambdaSection/Datalint/commit/f85c835b975612cbb90a177f00d741c04d9f4754))
+
 ## [Unreleased]
 
 ### Documentation
