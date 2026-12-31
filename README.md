@@ -463,14 +463,14 @@ MIT License - see [LICENSE](LICENSE) for details.
 </p>
 
 <!-- kuro-docs:start -->
-## Project snapshot â€” auto-synced
+## Project snapshot — auto-synced
 
 - **Description** : Automated data validation for ML teams
 - **Version** : `0.3.2` (`pyproject.toml`)
 - **Stack** : Python
-- **Commandes** : `pytest` Â· `pip install -e .`
-- **Docs** : [docs/README.md](docs/README.md) Â· [CHANGELOG.md](CHANGELOG.md)
-- **DerniÃ¨re release** : `v0.3.2` (2026-12-30)
+- **Commandes** : `pytest` · `pip install -e .`
+- **Docs** : [docs/README.md](docs/README.md) · [CHANGELOG.md](CHANGELOG.md)
+- **Dernière release** : `v0.3.2` (2026-12-30)
 - **Dernier changement** : docs: mark PyPI trusted publishing live in README and roadmap (2026-12-30)
 
 <!-- kuro-docs:end -->
